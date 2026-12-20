@@ -17,7 +17,7 @@ export function StyleCardVisual({
 
   if (style.imageUrl && !imgFailed) {
     return (
-      <div className={`relative w-full ${aspectClass} overflow-hidden bg-stone-200 dark:bg-stone-800`}>
+      <div className={`relative w-full ${aspectClass} overflow-hidden bg-neutral-200 dark:bg-neutral-800`}>
         <img
           src={style.imageUrl}
           alt={`Foto asli referensi potongan rambut pria ${style.name}`}
@@ -32,7 +32,7 @@ export function StyleCardVisual({
 
   return (
     <div
-      className={`relative w-full ${aspectClass} overflow-hidden bg-gradient-to-br ${style.accentTone} p-5 flex flex-col justify-between text-[#F5F2EB]`}
+      className={`relative w-full ${aspectClass} overflow-hidden bg-gradient-to-br ${style.accentTone} p-5 flex flex-col justify-between text-white`}
     >
       <div className="flex items-center justify-between text-xs text-white/75">
         <span className="capitalize">{style.length}</span>

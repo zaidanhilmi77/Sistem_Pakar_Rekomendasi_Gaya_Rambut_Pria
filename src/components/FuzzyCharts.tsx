@@ -43,9 +43,9 @@ export function MembershipChart({ variable, currentValue, compact = false }: Mem
   return (
     <div className="w-full">
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-        <h4 className="text-sm font-semibold text-stone-900 dark:text-[#F3EFE6]">{variable.name}</h4>
+        <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">{variable.name}</h4>
         {currentValue !== undefined && (
-          <span className="font-mono text-xs text-stone-600 dark:text-stone-400 tabular-nums">
+          <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400 tabular-nums">
             x = {variable.id === 'faceRatio' ? currentValue.toFixed(2) : currentValue.toFixed(1)}
           </span>
         )}
@@ -65,14 +65,14 @@ export function MembershipChart({ variable, currentValue, compact = false }: Mem
               y1={toY(g)}
               x2={width - padRight}
               y2={toY(g)}
-              className="stroke-[#E2DDD2] dark:stroke-[#2E2B26]"
+              className="stroke-neutral-200 dark:stroke-neutral-800"
               strokeWidth="1"
             />
             <text
               x={padLeft - 6}
               y={toY(g) + 3.5}
               textAnchor="end"
-              className="fill-stone-400 dark:fill-stone-500 font-mono text-[10px]"
+              className="fill-neutral-400 dark:fill-neutral-500 font-mono text-[10px]"
             >
               {g.toFixed(1)}
             </text>
@@ -86,7 +86,7 @@ export function MembershipChart({ variable, currentValue, compact = false }: Mem
             x={toX(tv)}
             y={height - 8}
             textAnchor="middle"
-            className="fill-stone-500 dark:fill-stone-400 font-mono text-[10px]"
+            className="fill-neutral-500 dark:fill-neutral-400 font-mono text-[10px]"
           >
             {variable.id === 'faceRatio' ? tv.toFixed(2) : tv.toFixed(0)}
           </text>
@@ -112,7 +112,7 @@ export function MembershipChart({ variable, currentValue, compact = false }: Mem
               y1={padTop}
               x2={toX(currentValue)}
               y2={height - padBottom}
-              className="stroke-stone-900 dark:stroke-[#F3EFE6]"
+              className="stroke-[#0A0A0A] dark:stroke-white"
               strokeWidth="1.25"
               strokeDasharray="4 3"
             />
@@ -124,7 +124,7 @@ export function MembershipChart({ variable, currentValue, compact = false }: Mem
                   cy={toY(activeMu)}
                   r="4"
                   fill={term.color}
-                  className="stroke-white dark:stroke-[#1A1916]"
+                  className="stroke-white dark:stroke-[#121212]"
                   strokeWidth="1.5"
                 />
               ) : null
@@ -134,7 +134,7 @@ export function MembershipChart({ variable, currentValue, compact = false }: Mem
       </svg>
 
       {/* Clean unboxed legend */}
-      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-600 dark:text-stone-400">
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-600 dark:text-neutral-400">
         {termPaths.map(({ term, activeMu }) => (
           <div key={`leg-${term.id}`} className="flex items-center gap-1.5">
             <span
@@ -144,7 +144,7 @@ export function MembershipChart({ variable, currentValue, compact = false }: Mem
             />
             <span>{term.label}</span>
             {activeMu !== null && (
-              <span className="font-mono text-stone-900 dark:text-[#F3EFE6] tabular-nums">
+              <span className="font-mono text-neutral-900 dark:text-neutral-100 tabular-nums">
                 {activeMu.toFixed(2)}
               </span>
             )}
@@ -204,14 +204,14 @@ export function DefuzzificationChart({ curve, centroid }: DefuzzificationChartPr
               y1={toY(g)}
               x2={width - padRight}
               y2={toY(g)}
-              className="stroke-[#E2DDD2] dark:stroke-[#2E2B26]"
+              className="stroke-neutral-200 dark:stroke-neutral-800"
               strokeWidth="1"
             />
             <text
               x={padLeft - 6}
               y={toY(g) + 3.5}
               textAnchor="end"
-              className="fill-stone-400 dark:fill-stone-500 font-mono text-[10px]"
+              className="fill-neutral-400 dark:fill-neutral-500 font-mono text-[10px]"
             >
               {g.toFixed(2)}
             </text>
@@ -224,7 +224,7 @@ export function DefuzzificationChart({ curve, centroid }: DefuzzificationChartPr
             x={toX(tick)}
             y={height - 10}
             textAnchor="middle"
-            className="fill-stone-500 dark:fill-stone-400 font-mono text-[10px]"
+            className="fill-neutral-500 dark:fill-neutral-400 font-mono text-[10px]"
           >
             {tick}
           </text>
@@ -244,11 +244,11 @@ export function DefuzzificationChart({ curve, centroid }: DefuzzificationChartPr
         ))}
 
         {/* Aggregated shaded area */}
-        <path d={aggFillD} className="fill-[#1B4D3E]/18 dark:fill-[#3FA382]/22" />
+        <path d={aggFillD} className="fill-[#0A0A0A]/12 dark:fill-white/15" />
         <path
           d={aggLineD}
           fill="none"
-          className="stroke-[#1B4D3E] dark:stroke-[#3FA382]"
+          className="stroke-[#0A0A0A] dark:stroke-white"
           strokeWidth="2.2"
           strokeLinejoin="round"
         />
@@ -259,7 +259,7 @@ export function DefuzzificationChart({ curve, centroid }: DefuzzificationChartPr
           y1={padTop}
           x2={toX(centroid)}
           y2={height - padBottom}
-          className="stroke-[#9A6B2F] dark:stroke-[#D4A359]"
+          className="stroke-[#C81E1E] dark:stroke-[#F87171]"
           strokeWidth="2"
           strokeDasharray="5 3"
         />
@@ -267,39 +267,39 @@ export function DefuzzificationChart({ curve, centroid }: DefuzzificationChartPr
           cx={toX(centroid)}
           cy={padTop + 6}
           r="4.5"
-          className="fill-[#9A6B2F] dark:fill-[#D4A359] stroke-white dark:stroke-[#1A1916]"
+          className="fill-[#C81E1E] dark:fill-[#F87171] stroke-white dark:stroke-[#121212]"
           strokeWidth="1.5"
         />
         <text
           x={toX(centroid) > width - 110 ? toX(centroid) - 8 : toX(centroid) + 8}
           y={padTop + 10}
           textAnchor={toX(centroid) > width - 110 ? 'end' : 'start'}
-          className="fill-[#805520] dark:fill-[#E0B56E] font-mono text-[11px] font-medium"
+          className="fill-[#B91C1C] dark:fill-[#FCA5A5] font-mono text-[11px] font-medium"
         >
           z* = {centroid.toFixed(2)}
         </text>
       </svg>
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-stone-600 dark:text-stone-400">
+      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-neutral-600 dark:text-neutral-400">
         <div className="flex items-center gap-1.5">
           <span
-            className="inline-block w-3 h-2 bg-[#1B4D3E]/20 dark:bg-[#3FA382]/25 border border-[#1B4D3E] dark:border-[#3FA382]"
+            className="inline-block w-3 h-2 bg-[#0A0A0A]/14 dark:bg-white/20 border border-[#0A0A0A] dark:border-white"
             aria-hidden="true"
           />
           <span>Area Agregasi (MAX)</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span
-            className="inline-block w-3 h-0.5 bg-[#9A6B2F] dark:bg-[#D4A359]"
+            className="inline-block w-3 h-0.5 bg-[#C81E1E] dark:bg-[#F87171]"
             aria-hidden="true"
           />
           <span>Titik Centroid (z*)</span>
         </div>
-        <span className="text-stone-400 dark:text-stone-600" aria-hidden="true">·</span>
+        <span className="text-neutral-400 dark:text-neutral-600" aria-hidden="true">·</span>
         <span>0–38 Minimalis</span>
-        <span className="text-stone-400 dark:text-stone-600" aria-hidden="true">·</span>
+        <span className="text-neutral-400 dark:text-neutral-600" aria-hidden="true">·</span>
         <span>38–62 Seimbang</span>
-        <span className="text-stone-400 dark:text-stone-600" aria-hidden="true">·</span>
+        <span className="text-neutral-400 dark:text-neutral-600" aria-hidden="true">·</span>
         <span>62–100 Dinamis</span>
       </div>
     </div>

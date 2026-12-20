@@ -26,22 +26,22 @@ export function ForwardTracePanel({ inputs, detectedFaceShape }: ForwardTracePan
   return (
     <div className="space-y-6">
       {/* Shared Initial Facts (Working Memory Awal) */}
-      <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl p-5 space-y-3">
+      <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none p-5 space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-sm font-semibold text-stone-950 dark:text-[#F5F1E8]">
+          <h3 className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
             Working Memory — Fakta Awal Pengguna
           </h3>
-          <span className="text-[11px] text-stone-500 dark:text-stone-400">
+          <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
             Data input dipakai memicu {CHAINING_RULES.length} aturan produksi maju
           </span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2.5 text-xs pt-2 border-t border-[#E8E2D6] dark:border-[#26231F]">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2.5 text-xs pt-2 border-t border-neutral-200 dark:border-neutral-800">
           {Object.entries(facts).map(([k, v]) => (
             <div key={k} className="flex items-baseline justify-between gap-2 pt-1">
-              <span className="text-stone-500 dark:text-stone-400">
+              <span className="text-neutral-500 dark:text-neutral-400">
                 {FACT_LABELS[k as keyof typeof facts]}
               </span>
-              <span className="font-medium text-stone-950 dark:text-[#F5F1E8]">
+              <span className="font-medium text-[#0A0A0A] dark:text-white">
                 {FACT_VALUE_LABELS[v] ?? v}
               </span>
             </div>
@@ -50,23 +50,23 @@ export function ForwardTracePanel({ inputs, detectedFaceShape }: ForwardTracePan
       </div>
 
       {/* Concluded Models */}
-      <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl overflow-hidden">
-        <div className="px-5 py-3.5 bg-[#F3EFE6] dark:bg-[#22201C] border-b border-[#DDD7C9] dark:border-[#2E2B26] flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-sm font-semibold text-stone-950 dark:text-[#F5F1E8]">
+      <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none overflow-hidden">
+        <div className="px-5 py-3.5 bg-[#F5F5F5] dark:bg-[#1A1A1A] border-b border-neutral-200 dark:border-neutral-800 flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
             Kesimpulan Forward Chaining (Data-Driven)
           </h3>
-          <span className="text-xs text-stone-500 dark:text-stone-400 tabular-nums">
+          <span className="text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
             {forwardResult.concludedModels.length} model disimpulkan ·{' '}
             {forwardResult.firedCount} aturan terpicu
           </span>
         </div>
 
         {forwardResult.concludedModels.length === 0 ? (
-          <div className="p-5 text-sm text-stone-600 dark:text-stone-400">
+          <div className="p-5 text-sm text-neutral-600 dark:text-neutral-400">
             Belum ada aturan model rambut yang terpicu untuk kombinasi fakta ini.
           </div>
         ) : (
-          <div className="divide-y divide-[#E8E2D6] dark:divide-[#26231F]">
+          <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
             {forwardResult.concludedModels.map((item) => (
               <div
                 key={item.model}
@@ -74,27 +74,27 @@ export function ForwardTracePanel({ inputs, detectedFaceShape }: ForwardTracePan
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                    <span className="text-sm font-semibold text-stone-950 dark:text-[#F5F1E8]">
+                    <span className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
                       {item.model}
                     </span>
-                    <span className="text-stone-300 dark:text-stone-600" aria-hidden="true">·</span>
-                    <span className="text-xs font-medium text-[#1B4D3E] dark:text-[#52BD99]">
+                    <span className="text-neutral-300 dark:text-neutral-600" aria-hidden="true">·</span>
+                    <span className="text-xs font-medium text-[#0A0A0A] dark:text-white">
                       {item.source === 'wawancara' ? 'Aturan Wawancara' : 'Aturan Pendukung'}
                     </span>
                     {item.confidence !== undefined && (
                       <>
-                        <span className="text-stone-300 dark:text-stone-600" aria-hidden="true">·</span>
-                        <span className="font-mono text-xs text-stone-500 dark:text-stone-400 tabular-nums">
+                        <span className="text-neutral-300 dark:text-neutral-600" aria-hidden="true">·</span>
+                        <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
                           CF ≈ {item.confidence.toFixed(2)}
                         </span>
                       </>
                     )}
                   </div>
-                  <p className="text-xs text-stone-600 dark:text-stone-400">
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400">
                     {item.rationales[0]}
                   </p>
                 </div>
-                <div className="font-mono text-xs text-stone-700 dark:text-stone-300 whitespace-nowrap shrink-0">
+                <div className="font-mono text-xs text-neutral-700 dark:text-neutral-300 whitespace-nowrap shrink-0">
                   Rule {item.ruleCodes.join(', ')}
                 </div>
               </div>
@@ -104,15 +104,15 @@ export function ForwardTracePanel({ inputs, detectedFaceShape }: ForwardTracePan
       </div>
 
       {/* Step-by-Step Rule Firing Log */}
-      <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#DDD7C9] dark:border-[#2E2B26]">
-          <h3 className="text-sm font-semibold text-stone-950 dark:text-[#F5F1E8]">
+      <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-neutral-200 dark:border-neutral-800">
+          <h3 className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
             Jejak Penalaran Maju (Iterasi Match–Resolve–Act)
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#F3EFE6] dark:bg-[#22201C] border-b border-[#DDD7C9] dark:border-[#2E2B26] text-stone-600 dark:text-stone-400">
+            <thead className="bg-[#F5F5F5] dark:bg-[#1A1A1A] border-b border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">
               <tr>
                 <th className="py-3 px-4 font-semibold">Iterasi</th>
                 <th className="py-3 px-4 font-semibold">Aturan</th>
@@ -120,28 +120,28 @@ export function ForwardTracePanel({ inputs, detectedFaceShape }: ForwardTracePan
                 <th className="py-3 px-4 font-semibold">Fakta Baru (THEN)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E8E2D6] dark:divide-[#26231F]">
+            <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
               {forwardResult.steps.map((step, idx) => (
                 <tr
                   key={`${step.rule.code}-${idx}`}
-                  className="hover:bg-[#F3EFE6]/80 dark:hover:bg-[#22201C]/80"
+                  className="hover:bg-[#F5F5F5] dark:hover:bg-[#1A1A1A]"
                 >
-                  <td className="py-3 px-4 font-mono tabular-nums text-stone-500 dark:text-stone-400 whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono tabular-nums text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
                     {step.iteration}.{idx + 1}
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">
-                    <div className="font-mono font-medium text-stone-950 dark:text-[#F5F1E8]">
+                    <div className="font-mono font-medium text-[#0A0A0A] dark:text-white">
                       {step.rule.code}
                     </div>
-                    <div className="text-[11px] text-[#1B4D3E] dark:text-[#52BD99]">
+                    <div className="text-[11px] text-[#0A0A0A] dark:text-white">
                       {step.rule.source === 'wawancara' ? 'Wawancara' : 'Pendukung'}
                     </div>
                   </td>
-                  <td className="py-3 px-4 text-stone-700 dark:text-stone-300 min-w-[200px]">
+                  <td className="py-3 px-4 text-neutral-700 dark:text-neutral-300 min-w-[200px]">
                     {step.matchedPremises.map((mp, i) => (
                       <div key={`${mp.key}-${i}`} className="flex items-baseline gap-1.5">
                         {mp.isDerived && (
-                          <span className="font-mono text-[10px] text-[#9A6B2F] dark:text-[#D4A359]">
+                          <span className="font-mono text-[10px] text-[#C81E1E] dark:text-[#F87171]">
                             [Antara]
                           </span>
                         )}
@@ -149,10 +149,10 @@ export function ForwardTracePanel({ inputs, detectedFaceShape }: ForwardTracePan
                       </div>
                     ))}
                   </td>
-                  <td className="py-3 px-4 text-stone-950 dark:text-[#F5F1E8] min-w-[200px]">
+                  <td className="py-3 px-4 text-[#0A0A0A] dark:text-white min-w-[200px]">
                     <div className="inline-flex items-start gap-1.5 font-medium">
                       <ArrowRight
-                        className="w-3.5 h-3.5 text-[#1B4D3E] dark:text-[#52BD99] shrink-0 mt-0.5"
+                        className="w-3.5 h-3.5 text-[#0A0A0A] dark:text-white shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <span>{formatFactPair(step.addedFact.key, step.addedFact.value)}</span>
@@ -162,7 +162,7 @@ export function ForwardTracePanel({ inputs, detectedFaceShape }: ForwardTracePan
               ))}
               {forwardResult.steps.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="py-6 px-4 text-center text-stone-500 dark:text-stone-400">
+                  <td colSpan={4} className="py-6 px-4 text-center text-neutral-500 dark:text-neutral-400">
                     Tidak ada aturan yang terpicu.
                   </td>
                 </tr>

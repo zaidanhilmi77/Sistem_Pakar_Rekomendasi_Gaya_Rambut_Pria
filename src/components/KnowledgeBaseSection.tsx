@@ -39,19 +39,19 @@ export function KnowledgeBaseSection() {
 
   return (
     <div className="space-y-8 pb-16 animate-editorial-in">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#DDD7C9] dark:border-[#2E2B26] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-5">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-stone-950 dark:text-[#F5F1E8] tracking-tight">
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#0A0A0A] dark:text-white tracking-tight">
             Basis Pengetahuan & Aturan
           </h1>
-          <p className="text-sm text-stone-600 dark:text-stone-400 mt-1 max-w-[68ch]">
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1 max-w-[68ch]">
             Mencakup 7 aturan inti hasil wawancara praktisi barbershop (W01–W07) yang
             dilengkapi aturan pendukung Fuzzy Mamdani, panduan gradasi samping, dan{' '}
             {HAIRSTYLES.length} model pangkas rambut pria.
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-[#E7E1D4]/80 dark:bg-[#26241F] rounded-lg w-fit shrink-0">
+        <div className="flex items-center gap-1 p-1 bg-neutral-100 dark:bg-[#1E1E1E] rounded-none w-fit shrink-0">
           {(
             [
               { id: 'aturan', label: 'Aturan IF-THEN' },
@@ -66,10 +66,10 @@ export function KnowledgeBaseSection() {
                 setTab(item.id);
                 setSearchQuery('');
               }}
-              className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3.5 py-2 text-xs font-medium rounded-none transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 tab === item.id
-                  ? 'bg-[#FAF8F4] dark:bg-[#141310] text-stone-950 dark:text-[#F5F1E8] shadow-xs'
-                  : 'text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-[#F5F1E8]'
+                  ? 'bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-white shadow-xs'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-white'
               }`}
             >
               {item.label}
@@ -82,9 +82,9 @@ export function KnowledgeBaseSection() {
       {tab === 'aturan' && (
         <div className="space-y-5">
           {/* Interview note */}
-          <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl p-5 text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-            <span className="font-semibold text-stone-950 dark:text-[#F5F1E8]">Catatan validasi narasumber: </span>
-            Tujuh aturan berkode <span className="font-mono text-[#1B4D3E] dark:text-[#52BD99]">W01–W07</span> disusun
+          <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none p-5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <span className="font-semibold text-[#0A0A0A] dark:text-white">Catatan validasi narasumber: </span>
+            Tujuh aturan berkode <span className="font-mono text-[#0A0A0A] dark:text-white">W01–W07</span> disusun
             dari hasil wawancara dua sesi (±29 menit) dengan praktisi barber berpengalaman sejak
             2021. Nilai keyakinan pakar tercatat <span className="font-mono tabular-nums">±0,8</span>{' '}
             untuk wajah bulat + rambut lurus dan{' '}
@@ -93,17 +93,17 @@ export function KnowledgeBaseSection() {
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative max-w-sm w-full">
-              <Search className="w-4 h-4 text-stone-400 dark:text-stone-500 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <Search className="w-4 h-4 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari kode aturan, bentuk wajah, atau model..."
-                className="w-full pl-9 pr-3 py-2 text-sm text-stone-900 dark:text-[#F3EFE6] placeholder:text-stone-400 dark:placeholder:text-stone-500 bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-lg focus:outline-none focus:border-[#1B4D3E] dark:focus:border-[#3FA382]"
+                className="w-full pl-9 pr-3 py-2 text-sm text-[#0A0A0A] dark:text-[#F5F5F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none focus:outline-none focus:border-[#0A0A0A] dark:focus:border-white"
               />
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-[#ECE7DC] dark:bg-[#25231E] rounded-lg w-fit">
+            <div className="flex items-center gap-1 p-1 bg-neutral-100 dark:bg-[#1E1E1E] rounded-none w-fit">
               {(
                 [
                   { id: 'semua', label: 'Semua' },
@@ -115,10 +115,10 @@ export function KnowledgeBaseSection() {
                   key={src.id}
                   type="button"
                   onClick={() => setSourceFilter(src.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-none transition-colors whitespace-nowrap cursor-pointer ${
                     sourceFilter === src.id
-                      ? 'bg-[#FAF8F4] dark:bg-[#141310] text-stone-950 dark:text-[#F5F1E8] shadow-xs'
-                      : 'text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-[#F5F1E8]'
+                      ? 'bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-white shadow-xs'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-white'
                   }`}
                 >
                   {src.label}
@@ -127,9 +127,9 @@ export function KnowledgeBaseSection() {
             </div>
           </div>
 
-          <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl overflow-x-auto">
+          <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F3EFE6] dark:bg-[#22201C] border-b border-[#DDD7C9] dark:border-[#2E2B26] text-stone-600 dark:text-stone-400">
+              <thead className="bg-[#F5F5F5] dark:bg-[#1A1A1A] border-b border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">
                 <tr>
                   <th className="py-3 px-4 font-semibold">Kode</th>
                   <th className="py-3 px-4 font-semibold">Sumber</th>
@@ -138,18 +138,18 @@ export function KnowledgeBaseSection() {
                   <th className="py-3 px-4 font-semibold">Rasional & Contoh Model</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8E2D6] dark:divide-[#26231F]">
+              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
                 {filteredRules.map((rule) => (
-                  <tr key={rule.id} className="hover:bg-[#F3EFE6]/70 dark:bg-[#22201C]/70">
-                    <td className="py-3.5 px-4 font-mono font-medium text-stone-950 dark:text-[#F5F1E8] whitespace-nowrap align-top">
+                  <tr key={rule.id} className="hover:bg-[#F5F5F5] dark:hover:bg-[#1A1A1A]">
+                    <td className="py-3.5 px-4 font-mono font-medium text-[#0A0A0A] dark:text-white whitespace-nowrap align-top">
                       {rule.code}
                     </td>
-                    <td className="py-3.5 px-4 whitespace-nowrap align-top text-stone-600 dark:text-stone-400">
+                    <td className="py-3.5 px-4 whitespace-nowrap align-top text-neutral-600 dark:text-neutral-400">
                       {rule.source === 'wawancara' ? (
                         <div>
-                          <span className="font-medium text-[#1B4D3E] dark:text-[#52BD99]">Wawancara</span>
+                          <span className="font-medium text-[#0A0A0A] dark:text-white">Wawancara</span>
                           {rule.expertConfidence !== undefined && (
-                            <div className="font-mono text-[11px] text-stone-500 dark:text-stone-400 tabular-nums mt-0.5">
+                            <div className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400 tabular-nums mt-0.5">
                               CF ≈ {rule.expertConfidence.toFixed(2)}
                             </div>
                           )}
@@ -158,15 +158,15 @@ export function KnowledgeBaseSection() {
                         'Pendukung'
                       )}
                     </td>
-                    <td className="py-3.5 px-4 text-stone-800 dark:text-stone-200 align-top min-w-[200px]">
+                    <td className="py-3.5 px-4 text-neutral-800 dark:text-neutral-200 align-top min-w-[200px]">
                       {formatRuleAntecedent(rule)}
                     </td>
-                    <td className="py-3.5 px-4 capitalize font-medium text-stone-950 dark:text-[#F5F1E8] whitespace-nowrap align-top">
+                    <td className="py-3.5 px-4 capitalize font-medium text-[#0A0A0A] dark:text-white whitespace-nowrap align-top">
                       {rule.output}
                     </td>
-                    <td className="py-3.5 px-4 text-stone-600 dark:text-stone-400 align-top min-w-[280px]">
+                    <td className="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 align-top min-w-[280px]">
                       <p>{rule.rationale}</p>
-                      <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-1">
+                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1">
                         Contoh: {rule.suggestedStyles.join(', ')}
                       </p>
                     </td>
@@ -174,7 +174,7 @@ export function KnowledgeBaseSection() {
                 ))}
                 {filteredRules.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-stone-500 dark:text-stone-400 text-sm">
+                    <td colSpan={5} className="py-8 text-center text-neutral-500 dark:text-neutral-400 text-sm">
                       Tidak ada aturan yang sesuai dengan pencarian.
                     </td>
                   </tr>
@@ -191,24 +191,24 @@ export function KnowledgeBaseSection() {
           {Object.values(FUZZY_VARIABLES).map((varDef) => (
             <div
               key={varDef.id}
-              className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl p-6 space-y-4"
+              className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none p-6 space-y-4"
             >
               <div>
-                <div className="text-xs text-stone-500 dark:text-stone-400">
+                <div className="text-xs text-neutral-500 dark:text-neutral-400">
                   Domain{' '}
                   <span className="font-mono tabular-nums">
                     [{varDef.min}, {varDef.max}]
                   </span>{' '}
                   {varDef.unit}
                 </div>
-                <p className="text-xs text-stone-600 dark:text-stone-400 mt-1">{varDef.description}</p>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">{varDef.description}</p>
               </div>
               <MembershipChart variable={varDef} />
-              <div className="pt-3 border-t border-[#E8E2D6] dark:border-[#26231F] space-y-1.5 text-xs">
+              <div className="pt-3 border-t border-neutral-200 dark:border-neutral-800 space-y-1.5 text-xs">
                 {varDef.terms.map((term) => (
                   <div key={term.id} className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-stone-800 dark:text-stone-200">{term.label}</span>
-                    <span className="font-mono text-stone-500 dark:text-stone-400 tabular-nums">
+                    <span className="font-medium text-neutral-800 dark:text-neutral-200">{term.label}</span>
+                    <span className="font-mono text-neutral-500 dark:text-neutral-400 tabular-nums">
                       {term.shape.kind === 'tri' ? 'Triangular' : 'Trapezoidal'} [
                       {term.shape.params.join(', ')}]
                     </span>
@@ -224,18 +224,18 @@ export function KnowledgeBaseSection() {
       {tab === 'katalog' && (
         <div className="space-y-6">
           {/* Technical Fade Reference from Interview Page 3 */}
-          <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 bg-[#F3EFE6] dark:bg-[#22201C] border-b border-[#DDD7C9] dark:border-[#2E2B26]">
-              <h2 className="text-sm font-semibold text-stone-950 dark:text-[#F5F1E8]">
+          <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none overflow-hidden">
+            <div className="px-5 py-3.5 bg-[#F5F5F5] dark:bg-[#1A1A1A] border-b border-neutral-200 dark:border-neutral-800">
+              <h2 className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
                 Istilah Gradasi Samping (Hasil Wawancara Barber)
               </h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#DDD7C9] dark:divide-[#2E2B26]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200 dark:divide-neutral-800">
               {FADE_GUIDE.map((item) => (
                 <div key={item.name} className="p-4 space-y-1">
-                  <div className="text-sm font-semibold text-stone-950 dark:text-[#F5F1E8]">{item.name}</div>
-                  <div className="font-mono text-[11px] text-[#1B4D3E] dark:text-[#52BD99]">{item.spec}</div>
-                  <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed pt-1">{item.note}</p>
+                  <div className="text-sm font-semibold text-[#0A0A0A] dark:text-white">{item.name}</div>
+                  <div className="font-mono text-[11px] text-[#0A0A0A] dark:text-white">{item.spec}</div>
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed pt-1">{item.note}</p>
                 </div>
               ))}
             </div>
@@ -243,26 +243,26 @@ export function KnowledgeBaseSection() {
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative max-w-sm w-full">
-              <Search className="w-4 h-4 text-stone-400 dark:text-stone-500 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <Search className="w-4 h-4 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari model, jenis gradasi, atau bentuk wajah..."
-                className="w-full pl-9 pr-3 py-2 text-sm text-stone-900 dark:text-[#F3EFE6] placeholder:text-stone-400 dark:placeholder:text-stone-500 bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-lg focus:outline-none focus:border-[#1B4D3E] dark:focus:border-[#3FA382]"
+                className="w-full pl-9 pr-3 py-2 text-sm text-[#0A0A0A] dark:text-[#F5F5F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none focus:outline-none focus:border-[#0A0A0A] dark:focus:border-white"
               />
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-[#ECE7DC] dark:bg-[#25231E] rounded-lg w-fit">
+            <div className="flex items-center gap-1 p-1 bg-neutral-100 dark:bg-[#1E1E1E] rounded-none w-fit">
               {(['semua', 'pendek', 'sedang', 'panjang'] as const).map((len) => (
                 <button
                   key={len}
                   type="button"
                   onClick={() => setLengthFilter(len)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md capitalize transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-none capitalize transition-colors whitespace-nowrap cursor-pointer ${
                     lengthFilter === len
-                      ? 'bg-[#FAF8F4] dark:bg-[#141310] text-stone-950 dark:text-[#F5F1E8] shadow-xs'
-                      : 'text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-[#F5F1E8]'
+                      ? 'bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-white shadow-xs'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-white'
                   }`}
                 >
                   {len}
@@ -275,32 +275,32 @@ export function KnowledgeBaseSection() {
             {filteredStyles.map((style) => (
               <article
                 key={style.id}
-                className="group bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl overflow-hidden flex flex-col"
+                className="group bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none overflow-hidden flex flex-col"
               >
                 <StyleCardVisual style={style} />
                 <div className="p-4 flex flex-col flex-1 justify-between gap-3">
                   <div>
-                    <div className="text-xs text-stone-500 dark:text-stone-400">
+                    <div className="text-xs text-neutral-500 dark:text-neutral-400">
                       <span className="capitalize">{style.length}</span>
                       <span className="mx-1.5" aria-hidden="true">·</span>
                       <span>{style.fadeType}</span>
                     </div>
-                    <h3 className="text-base font-semibold text-stone-950 dark:text-[#F5F1E8] mt-1">
+                    <h3 className="text-base font-semibold text-[#0A0A0A] dark:text-white mt-1">
                       {style.name}
                     </h3>
-                    <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed mt-1.5">
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed mt-1.5">
                       {style.summary}
                     </p>
                   </div>
-                  <div className="pt-2.5 border-t border-[#E8E2D6] dark:border-[#26231F] text-[11px] text-stone-500 dark:text-stone-400 space-y-1">
+                  <div className="pt-2.5 border-t border-neutral-200 dark:border-neutral-800 text-[11px] text-neutral-500 dark:text-neutral-400 space-y-1">
                     <div>
                       Wajah cocok:{' '}
-                      <span className="capitalize text-stone-700 dark:text-stone-300">
+                      <span className="capitalize text-neutral-700 dark:text-neutral-300">
                         {style.suitableFaces.join(', ')}
                       </span>
                     </div>
                     {style.interviewNote && (
-                      <div className="text-[#1B4D3E] dark:text-[#52BD99]">{style.interviewNote}</div>
+                      <div className="text-[#0A0A0A] dark:text-white">{style.interviewNote}</div>
                     )}
                     <div className="font-mono tabular-nums">
                       Indeks {style.targetStyleIndex} · Perawatan {style.targetMaintenance}/10

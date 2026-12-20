@@ -113,15 +113,15 @@ export function ConsultationSection({
   return (
     <div className="space-y-8 pb-16 animate-editorial-in">
       {/* Page Heading */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#DDD7C9] dark:border-[#2E2B26] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-5">
         <div>
-          <p className="text-xs font-medium text-[#1B4D3E] dark:text-[#52BD99] mb-1">
+          <p className="text-xs font-medium text-[#0A0A0A] dark:text-white mb-1">
             Data-Driven · Fakta ke Rekomendasi
           </p>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-stone-950 dark:text-[#F5F1E8] tracking-tight">
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#0A0A0A] dark:text-white tracking-tight">
             Forward Chaining &amp; Fuzzy
           </h1>
-          <p className="text-sm text-stone-600 dark:text-stone-400 mt-1 max-w-[68ch]">
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1 max-w-[68ch]">
             Masukkan fakta bentuk wajah, jenis dan ketebalan rambut, bentuk kepala belakang,
             serta arah tumbuh. Sistem menalar maju untuk menemukan model potongan pria terbaik.
           </p>
@@ -130,7 +130,7 @@ export function ConsultationSection({
           <button
             type="button"
             onClick={onOpenHistory}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-stone-700 dark:text-stone-300 bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-lg hover:bg-[#F0ECE2] dark:hover:bg-[#24221D] transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-neutral-700 dark:text-neutral-300 bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
           >
             <History className="w-3.5 h-3.5" aria-hidden="true" />
             Riwayat ({historyCount})
@@ -138,7 +138,7 @@ export function ConsultationSection({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-stone-700 dark:text-stone-300 bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-lg hover:bg-[#F0ECE2] dark:hover:bg-[#24221D] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-neutral-700 dark:text-neutral-300 bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             Reset
@@ -146,7 +146,7 @@ export function ConsultationSection({
           <button
             type="button"
             onClick={handleExportJson}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-stone-700 dark:text-stone-300 bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-lg hover:bg-[#F0ECE2] dark:hover:bg-[#24221D] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-neutral-700 dark:text-neutral-300 bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             Unduh JSON
@@ -154,7 +154,7 @@ export function ConsultationSection({
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#FAF8F4] bg-[#1B4D3E] dark:bg-[#3FA382] dark:text-[#0F1412] rounded-lg hover:bg-[#143B2F] dark:hover:bg-[#52BD99] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0A] dark:bg-white dark:text-[#0A0A0A] rounded-none hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {savedNotice ? (
               <>
@@ -176,15 +176,15 @@ export function ConsultationSection({
         {/* LEFT ZONE: Controls Deck */}
         <section
           aria-label="Parameter input sistem fuzzy"
-          className="xl:col-span-5 bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl p-6 space-y-6"
+          className="xl:col-span-5 bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none p-6 space-y-6"
         >
           {/* Identity & Forward Scope Note */}
           <div className="space-y-3.5">
-            <h2 className="text-base font-semibold text-stone-950 dark:text-[#F5F1E8]">
+            <h2 className="text-base font-semibold text-[#0A0A0A] dark:text-white">
               1. Identitas Konsultasi
             </h2>
             <div>
-              <label htmlFor="userNameInput" className="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+              <label htmlFor="userNameInput" className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                 Nama pengguna (opsional untuk riwayat)
               </label>
               <input
@@ -193,16 +193,16 @@ export function ConsultationSection({
                 value={inputs.userName}
                 onChange={(e) => update('userName', e.target.value)}
                 placeholder="Contoh: Raka / Dimas"
-                className="w-full px-3 py-2 text-sm text-stone-950 dark:text-[#F5F1E8] bg-[#F3EFE6] dark:bg-[#22201C] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-lg focus:outline-none focus:border-[#1B4D3E] dark:focus:border-[#3FA382] focus:bg-[#FAF8F4] dark:focus:bg-[#1A1916] transition-colors"
+                className="w-full px-3 py-2 text-sm text-[#0A0A0A] dark:text-white bg-[#F5F5F5] dark:bg-[#1A1A1A] border border-neutral-200 dark:border-neutral-800 rounded-none focus:outline-none focus:border-[#0A0A0A] dark:focus:border-white focus:bg-white dark:focus:bg-[#121212] transition-colors"
               />
             </div>
 
-            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
               Punya satu model incaran tertentu? Uji kecocokannya lewat{' '}
               <button
                 type="button"
                 onClick={onOpenBackward}
-                className="font-medium text-[#1B4D3E] dark:text-[#52BD99] underline underline-offset-4 hover:opacity-80 cursor-pointer"
+                className="font-medium text-[#0A0A0A] dark:text-white underline underline-offset-4 hover:opacity-80 cursor-pointer"
               >
                 menu Backward
               </button>
@@ -210,19 +210,19 @@ export function ConsultationSection({
             </p>
           </div>
 
-          <hr className="border-[#E8E2D6] dark:border-[#26231F]" />
+          <hr className="border-neutral-200 dark:border-neutral-800" />
 
           {/* Face Shape Selector (4 Interview-Validated Shapes) */}
           <div className="space-y-3">
             <div className="flex items-baseline justify-between gap-2">
-              <h2 className="text-base font-semibold text-stone-950 dark:text-[#F5F1E8]">2. Bentuk Wajah</h2>
+              <h2 className="text-base font-semibold text-[#0A0A0A] dark:text-white">2. Bentuk Wajah</h2>
               <button
                 type="button"
                 onClick={() => update('faceShapeOverride', null)}
                 className={`text-xs font-medium transition-colors cursor-pointer ${
                   inputs.faceShapeOverride === null
-                    ? 'text-[#1B4D3E] dark:text-[#52BD99] underline underline-offset-4'
-                    : 'text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:text-stone-200'
+                    ? 'text-[#0A0A0A] dark:text-white underline underline-offset-4'
+                    : 'text-neutral-500 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-white'
                 }`}
               >
                 Deteksi otomatis
@@ -237,10 +237,10 @@ export function ConsultationSection({
                     key={preset.key}
                     type="button"
                     onClick={() => applyFacePreset(preset.key)}
-                    className={`flex flex-col items-center text-center p-3 rounded-lg border transition-colors cursor-pointer ${
+                    className={`flex flex-col items-center text-center p-3 rounded-none border transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-[#1B4D3E] dark:border-[#3FA382] bg-[#1B4D3E]/10 dark:bg-[#3FA382]/15 text-stone-950 dark:text-[#F5F1E8]'
-                        : 'border-[#DDD7C9] dark:border-[#2E2B26] bg-[#FAF8F4] dark:bg-[#1A1916] text-stone-700 dark:text-stone-300 hover:border-[#BFB7A6] dark:hover:border-[#474139]'
+                        ? 'border-[#0A0A0A] dark:border-white bg-neutral-100 dark:bg-white/10 text-[#0A0A0A] dark:text-white'
+                        : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#121212] text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600'
                     }`}
                   >
                     <FaceShapeIcon shape={preset.key} active={isSelected} />
@@ -253,10 +253,10 @@ export function ConsultationSection({
             <div className="space-y-4 pt-2">
               <div>
                 <div className="flex items-baseline justify-between text-xs mb-1.5">
-                  <label htmlFor="faceRatio" className="font-medium text-stone-700 dark:text-stone-300">
+                  <label htmlFor="faceRatio" className="font-medium text-neutral-700 dark:text-neutral-300">
                     Rasio panjang–lebar wajah
                   </label>
-                  <span className="font-mono text-stone-950 dark:text-[#F5F1E8] tabular-nums">
+                  <span className="font-mono text-[#0A0A0A] dark:text-white tabular-nums">
                     {inputs.faceRatio.toFixed(2)} rasio
                   </span>
                 </div>
@@ -276,7 +276,7 @@ export function ConsultationSection({
                   }
                   className="fuzzy-slider"
                 />
-                <div className="flex justify-between text-[11px] text-stone-400 dark:text-stone-500 mt-1">
+                <div className="flex justify-between text-[11px] text-neutral-400 dark:text-neutral-500 mt-1">
                   <span>1.00 Lebar</span>
                   <span>1.38 Oval</span>
                   <span>1.80 Lonjong</span>
@@ -285,10 +285,10 @@ export function ConsultationSection({
 
               <div>
                 <div className="flex items-baseline justify-between text-xs mb-1.5">
-                  <label htmlFor="jawSharpness" className="font-medium text-stone-700 dark:text-stone-300">
+                  <label htmlFor="jawSharpness" className="font-medium text-neutral-700 dark:text-neutral-300">
                     Ketegasan garis rahang & dahi
                   </label>
-                  <span className="font-mono text-stone-950 dark:text-[#F5F1E8] tabular-nums">
+                  <span className="font-mono text-[#0A0A0A] dark:text-white tabular-nums">
                     {inputs.jawSharpness.toFixed(1)} / 10
                   </span>
                 </div>
@@ -308,7 +308,7 @@ export function ConsultationSection({
                   }
                   className="fuzzy-slider"
                 />
-                <div className="flex justify-between text-[11px] text-stone-400 dark:text-stone-500 mt-1">
+                <div className="flex justify-between text-[11px] text-neutral-400 dark:text-neutral-500 mt-1">
                   <span>0 Lembut</span>
                   <span>5 Sedang</span>
                   <span>10 Tegas (Persegi)</span>
@@ -317,20 +317,20 @@ export function ConsultationSection({
             </div>
           </div>
 
-          <hr className="border-[#E8E2D6] dark:border-[#26231F]" />
+          <hr className="border-neutral-200 dark:border-neutral-800" />
 
           {/* Hair Texture, Volume, Head Shape & Growth */}
           <div className="space-y-4">
-            <h2 className="text-base font-semibold text-stone-950 dark:text-[#F5F1E8]">
+            <h2 className="text-base font-semibold text-[#0A0A0A] dark:text-white">
               3. Jenis Rambut & Bentuk Kepala
             </h2>
 
             <div>
               <div className="flex items-baseline justify-between text-xs mb-1.5">
-                <label htmlFor="hairTexture" className="font-medium text-stone-700 dark:text-stone-300">
+                <label htmlFor="hairTexture" className="font-medium text-neutral-700 dark:text-neutral-300">
                   Jenis / pola rambut
                 </label>
-                <span className="font-mono text-stone-950 dark:text-[#F5F1E8] tabular-nums">
+                <span className="font-mono text-[#0A0A0A] dark:text-white tabular-nums">
                   {inputs.hairTexture.toFixed(1)} / 10
                 </span>
               </div>
@@ -344,7 +344,7 @@ export function ConsultationSection({
                 onChange={(e) => update('hairTexture', parseFloat(e.target.value))}
                 className="fuzzy-slider"
               />
-              <div className="flex justify-between text-[11px] text-stone-400 dark:text-stone-500 mt-1">
+              <div className="flex justify-between text-[11px] text-neutral-400 dark:text-neutral-500 mt-1">
                 <span>0 Lurus</span>
                 <span>5 Ikal</span>
                 <span>10 Keriting</span>
@@ -353,10 +353,10 @@ export function ConsultationSection({
 
             <div>
               <div className="flex items-baseline justify-between text-xs mb-1.5">
-                <label htmlFor="hairVolume" className="font-medium text-stone-700 dark:text-stone-300">
+                <label htmlFor="hairVolume" className="font-medium text-neutral-700 dark:text-neutral-300">
                   Ketebalan / volume rambut
                 </label>
-                <span className="font-mono text-stone-950 dark:text-[#F5F1E8] tabular-nums">
+                <span className="font-mono text-[#0A0A0A] dark:text-white tabular-nums">
                   {inputs.hairVolume.toFixed(1)} / 10
                 </span>
               </div>
@@ -370,7 +370,7 @@ export function ConsultationSection({
                 onChange={(e) => update('hairVolume', parseFloat(e.target.value))}
                 className="fuzzy-slider"
               />
-              <div className="flex justify-between text-[11px] text-stone-400 dark:text-stone-500 mt-1">
+              <div className="flex justify-between text-[11px] text-neutral-400 dark:text-neutral-500 mt-1">
                 <span>0 Tipis</span>
                 <span>5 Sedang</span>
                 <span>10 Tebal</span>
@@ -379,19 +379,19 @@ export function ConsultationSection({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               <div>
-                <span className="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+                <span className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                   Kepala bagian belakang
                 </span>
-                <div className="grid grid-cols-2 gap-1 p-1 bg-[#ECE7DC] dark:bg-[#25231E] rounded-lg">
+                <div className="grid grid-cols-2 gap-1 p-1 bg-neutral-100 dark:bg-[#1E1E1E] rounded-none">
                   {(['rata', 'menonjol'] as BackHeadShape[]).map((bh) => (
                     <button
                       key={bh}
                       type="button"
                       onClick={() => update('backHeadShape', bh)}
-                      className={`py-1.5 text-xs font-medium rounded-md transition-colors capitalize cursor-pointer ${
+                      className={`py-1.5 text-xs font-medium rounded-none transition-colors capitalize cursor-pointer ${
                         inputs.backHeadShape === bh
-                          ? 'bg-[#FAF8F4] dark:bg-[#141310] text-stone-950 dark:text-[#F5F1E8] shadow-xs'
-                          : 'text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-[#F5F1E8]'
+                          ? 'bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-white shadow-xs'
+                          : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-white'
                       }`}
                     >
                       {bh}
@@ -401,14 +401,14 @@ export function ConsultationSection({
               </div>
 
               <div>
-                <label htmlFor="hairGrowth" className="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+                <label htmlFor="hairGrowth" className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                   Arah tumbuh rambut
                 </label>
                 <select
                   id="hairGrowth"
                   value={inputs.hairGrowth}
                   onChange={(e) => update('hairGrowth', e.target.value as HairGrowthDirection)}
-                  className="w-full px-3 py-1.5 text-xs text-stone-950 dark:text-[#F5F1E8] bg-[#F3EFE6] dark:bg-[#22201C] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-lg focus:outline-none focus:border-[#1B4D3E] dark:focus:border-[#3FA382] focus:bg-[#FAF8F4] dark:focus:bg-[#1A1916] transition-colors"
+                  className="w-full px-3 py-1.5 text-xs text-[#0A0A0A] dark:text-white bg-[#F5F5F5] dark:bg-[#1A1A1A] border border-neutral-200 dark:border-neutral-800 rounded-none focus:outline-none focus:border-[#0A0A0A] dark:focus:border-white focus:bg-white dark:focus:bg-[#121212] transition-colors"
                 >
                   <option value="fleksibel">Fleksibel / Bebas</option>
                   <option value="kedepan">Cenderung ke depan</option>
@@ -419,20 +419,20 @@ export function ConsultationSection({
             </div>
           </div>
 
-          <hr className="border-[#E8E2D6] dark:border-[#26231F]" />
+          <hr className="border-neutral-200 dark:border-neutral-800" />
 
           {/* User Preference */}
           <div className="space-y-4">
-            <h2 className="text-base font-semibold text-stone-950 dark:text-[#F5F1E8]">
+            <h2 className="text-base font-semibold text-[#0A0A0A] dark:text-white">
               4. Kebiasaan Penataan & Preferensi
             </h2>
 
             <div>
               <div className="flex items-baseline justify-between text-xs mb-1.5">
-                <label htmlFor="maintenance" className="font-medium text-stone-700 dark:text-stone-300">
+                <label htmlFor="maintenance" className="font-medium text-neutral-700 dark:text-neutral-300">
                   Kerajinan menata rambut harian
                 </label>
-                <span className="font-mono text-stone-950 dark:text-[#F5F1E8] tabular-nums">
+                <span className="font-mono text-[#0A0A0A] dark:text-white tabular-nums">
                   {inputs.maintenance.toFixed(1)} / 10
                 </span>
               </div>
@@ -446,7 +446,7 @@ export function ConsultationSection({
                 onChange={(e) => update('maintenance', parseFloat(e.target.value))}
                 className="fuzzy-slider"
               />
-              <div className="flex justify-between text-[11px] text-stone-400 dark:text-stone-500 mt-1">
+              <div className="flex justify-between text-[11px] text-neutral-400 dark:text-neutral-500 mt-1">
                 <span>0 Praktis (tanpa produk)</span>
                 <span>5 Sedang</span>
                 <span>10 Rajin pomade/powder</span>
@@ -455,19 +455,19 @@ export function ConsultationSection({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <span className="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+                <span className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                   Preferensi panjang
                 </span>
-                <div className="grid grid-cols-3 gap-1 p-1 bg-[#ECE7DC] dark:bg-[#25231E] rounded-lg">
+                <div className="grid grid-cols-3 gap-1 p-1 bg-neutral-100 dark:bg-[#1E1E1E] rounded-none">
                   {(['pendek', 'sedang', 'panjang'] as LengthPreference[]).map((len) => (
                     <button
                       key={len}
                       type="button"
                       onClick={() => update('lengthPref', len)}
-                      className={`py-1.5 text-xs font-medium rounded-md transition-colors capitalize cursor-pointer ${
+                      className={`py-1.5 text-xs font-medium rounded-none transition-colors capitalize cursor-pointer ${
                         inputs.lengthPref === len
-                          ? 'bg-[#FAF8F4] dark:bg-[#141310] text-stone-950 dark:text-[#F5F1E8] shadow-xs'
-                          : 'text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-[#F5F1E8]'
+                          ? 'bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-white shadow-xs'
+                          : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-white'
                       }`}
                     >
                       {len}
@@ -477,19 +477,19 @@ export function ConsultationSection({
               </div>
 
               <div>
-                <span className="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+                <span className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                   Suasana utama
                 </span>
-                <div className="grid grid-cols-3 gap-1 p-1 bg-[#ECE7DC] dark:bg-[#25231E] rounded-lg">
+                <div className="grid grid-cols-3 gap-1 p-1 bg-neutral-100 dark:bg-[#1E1E1E] rounded-none">
                   {(['kasual', 'serbaguna', 'formal'] as OccasionPreference[]).map((occ) => (
                     <button
                       key={occ}
                       type="button"
                       onClick={() => update('occasionPref', occ)}
-                      className={`py-1.5 text-xs font-medium rounded-md transition-colors capitalize cursor-pointer ${
+                      className={`py-1.5 text-xs font-medium rounded-none transition-colors capitalize cursor-pointer ${
                         inputs.occasionPref === occ
-                          ? 'bg-[#FAF8F4] dark:bg-[#141310] text-stone-950 dark:text-[#F5F1E8] shadow-xs'
-                          : 'text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-[#F5F1E8]'
+                          ? 'bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-white shadow-xs'
+                          : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-white'
                       }`}
                     >
                       {occ}
@@ -504,40 +504,40 @@ export function ConsultationSection({
         {/* RIGHT ZONE: Live Output & Transparency */}
         <section aria-label="Hasil rekomendasi dan perhitungan fuzzy" className="xl:col-span-7 space-y-6">
           {/* Summary Strip */}
-          <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl overflow-hidden">
-            <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#DDD7C9] dark:divide-[#2E2B26]">
+          <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none overflow-hidden">
+            <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200 dark:divide-neutral-800">
               <div className="p-5">
-                <div className="text-xs text-stone-500 dark:text-stone-400">Bentuk wajah</div>
-                <div className="text-xl font-semibold text-stone-950 dark:text-[#F5F1E8] mt-1">
+                <div className="text-xs text-neutral-500 dark:text-neutral-400">Bentuk wajah</div>
+                <div className="text-xl font-semibold text-[#0A0A0A] dark:text-white mt-1">
                   {result.faceShapeLabel}
                 </div>
               </div>
               <div className="p-5">
-                <div className="text-xs text-stone-500 dark:text-stone-400">Indeks centroid (z*)</div>
-                <div className="text-xl font-semibold text-[#1B4D3E] dark:text-[#52BD99] font-mono tabular-nums mt-1">
+                <div className="text-xs text-neutral-500 dark:text-neutral-400">Indeks centroid (z*)</div>
+                <div className="text-xl font-semibold text-[#0A0A0A] dark:text-white font-mono tabular-nums mt-1">
                   {result.centroid.toFixed(2)}
                 </div>
               </div>
               <div className="p-5">
-                <div className="text-xs text-stone-500 dark:text-stone-400">Aturan aktif</div>
-                <div className="text-xl font-semibold text-stone-950 dark:text-[#F5F1E8] font-mono tabular-nums mt-1">
+                <div className="text-xs text-neutral-500 dark:text-neutral-400">Aturan aktif</div>
+                <div className="text-xl font-semibold text-[#0A0A0A] dark:text-white font-mono tabular-nums mt-1">
                   {result.activeRules.length} / {FUZZY_RULES.length}
                 </div>
               </div>
               <div className="p-5">
-                <div className="text-xs text-stone-500 dark:text-stone-400">Skor utama</div>
-                <div className="text-xl font-semibold text-stone-950 dark:text-[#F5F1E8] font-mono tabular-nums mt-1">
+                <div className="text-xs text-neutral-500 dark:text-neutral-400">Skor utama</div>
+                <div className="text-xl font-semibold text-[#0A0A0A] dark:text-white font-mono tabular-nums mt-1">
                   {topRec ? `${topRec.matchScore}%` : '-'}
                 </div>
               </div>
             </div>
-            <div className="px-5 py-3.5 bg-[#F3EFE6] dark:bg-[#22201C] border-t border-[#DDD7C9] dark:border-[#2E2B26] text-sm text-stone-700 dark:text-stone-300 space-y-1">
+            <div className="px-5 py-3.5 bg-[#F5F5F5] dark:bg-[#1A1A1A] border-t border-neutral-200 dark:border-neutral-800 text-sm text-neutral-700 dark:text-neutral-300 space-y-1">
               <div>
-                <span className="font-semibold text-stone-950 dark:text-[#F5F1E8]">{result.outputCategoryLabel}</span>
-                <span className="mx-2 text-stone-400 dark:text-stone-500" aria-hidden="true">·</span>
+                <span className="font-semibold text-[#0A0A0A] dark:text-white">{result.outputCategoryLabel}</span>
+                <span className="mx-2 text-neutral-400 dark:text-neutral-500" aria-hidden="true">·</span>
                 <span>{result.outputExplanation}</span>
               </div>
-              <div className="text-xs text-[#1B4D3E] dark:text-[#52BD99]">
+              <div className="text-xs text-[#0A0A0A] dark:text-white">
                 Rekomendasi gradasi samping: <span className="font-medium">{result.advisory.recommendedFade}</span>
               </div>
             </div>
@@ -545,17 +545,17 @@ export function ConsultationSection({
 
           {/* Barber Warnings & Head/Growth Notes */}
           {(result.advisory.avoidWarnings.length > 0 || result.advisory.headAndGrowthNotes.length > 0) && (
-            <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl p-5 space-y-3">
+            <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none p-5 space-y-3">
               {result.advisory.avoidWarnings.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#805520] dark:text-[#E0B56E]">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#B91C1C] dark:text-[#FCA5A5]">
                     <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
                     Hal yang sebaiknya dihindari (catatan wawancara barber)
                   </div>
-                  <ul className="space-y-1 text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+                  <ul className="space-y-1 text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
                     {result.advisory.avoidWarnings.map((w) => (
                       <li key={w} className="flex items-baseline gap-2">
-                        <span className="text-[#9A6B2F] dark:text-[#D4A359] font-mono" aria-hidden="true">-</span>
+                        <span className="text-[#C81E1E] dark:text-[#F87171] font-mono" aria-hidden="true">-</span>
                         <span>{w}</span>
                       </li>
                     ))}
@@ -564,10 +564,10 @@ export function ConsultationSection({
               )}
 
               {result.advisory.headAndGrowthNotes.length > 0 && (
-                <div className={`space-y-1 text-xs text-stone-600 dark:text-stone-400 leading-relaxed ${result.advisory.avoidWarnings.length > 0 ? 'pt-3 border-t border-[#E8E2D6] dark:border-[#26231F]' : ''}`}>
+                <div className={`space-y-1 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed ${result.advisory.avoidWarnings.length > 0 ? 'pt-3 border-t border-neutral-200 dark:border-neutral-800' : ''}`}>
                   {result.advisory.headAndGrowthNotes.map((n) => (
                     <div key={n} className="flex items-baseline gap-2">
-                      <span className="text-[#1B4D3E] dark:text-[#52BD99] font-mono" aria-hidden="true">-</span>
+                      <span className="text-[#0A0A0A] dark:text-white font-mono" aria-hidden="true">-</span>
                       <span>{n}</span>
                     </div>
                   ))}
@@ -577,7 +577,7 @@ export function ConsultationSection({
           )}
 
           {/* Workspace Tabs */}
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#E7E1D4]/80 dark:bg-[#26241F] rounded-lg w-fit">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-neutral-100 dark:bg-[#1E1E1E] rounded-none w-fit">
             {(
               [
                 { id: 'rekomendasi', label: 'Hasil Rekomendasi' },
@@ -590,10 +590,10 @@ export function ConsultationSection({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-medium rounded-none transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-[#FAF8F4] dark:bg-[#141310] text-stone-950 dark:text-[#F5F1E8] shadow-xs'
-                    : 'text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-[#F5F1E8]'
+                    ? 'bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-white shadow-xs'
+                    : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -612,8 +612,8 @@ export function ConsultationSection({
               {result.recommendations.map((rec, idx) => (
                 <article
                   key={rec.style.id}
-                  className={`group bg-[#FAF8F4] dark:bg-[#1A1916] border rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 ${
-                    idx === 0 ? 'border-[#1B4D3E]/60 dark:border-[#3FA382]/60' : 'border-[#DDD7C9] dark:border-[#2E2B26]'
+                  className={`group bg-white dark:bg-[#121212] border rounded-none overflow-hidden grid grid-cols-1 md:grid-cols-12 ${
+                    idx === 0 ? 'border-[#0A0A0A] dark:border-white' : 'border-neutral-200 dark:border-neutral-800'
                   }`}
                 >
                   <div className="md:col-span-4">
@@ -623,34 +623,34 @@ export function ConsultationSection({
                     <div>
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <div className="text-xs text-stone-500 dark:text-stone-400">
+                          <div className="text-xs text-neutral-500 dark:text-neutral-400">
                             Peringkat {idx + 1}
                             <span className="mx-1.5" aria-hidden="true">·</span>
                             {rec.style.fadeType}
                             <span className="mx-1.5" aria-hidden="true">·</span>
                             <span className="capitalize">{rec.style.length}</span>
                           </div>
-                          <h3 className="text-lg font-semibold text-stone-950 dark:text-[#F5F1E8] mt-1">
+                          <h3 className="text-lg font-semibold text-[#0A0A0A] dark:text-white mt-1">
                             {rec.style.name}
                           </h3>
                         </div>
                         <div className="text-right shrink-0">
-                          <div className="text-2xl font-semibold text-[#1B4D3E] dark:text-[#52BD99] font-mono tabular-nums">
+                          <div className="text-2xl font-semibold text-[#0A0A0A] dark:text-white font-mono tabular-nums">
                             {rec.matchScore}%
                           </div>
-                          <div className="text-[11px] text-stone-500 dark:text-stone-400">kesesuaian</div>
+                          <div className="text-[11px] text-neutral-500 dark:text-neutral-400">kesesuaian</div>
                         </div>
                       </div>
 
-                      <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed mt-2">
+                      <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mt-2">
                         {rec.style.summary}
                       </p>
 
                       {rec.reasons.length > 0 && (
-                        <div className="mt-3 text-xs text-stone-700 dark:text-stone-300 space-y-1">
+                        <div className="mt-3 text-xs text-neutral-700 dark:text-neutral-300 space-y-1">
                           {rec.reasons.map((reason) => (
                             <div key={reason} className="flex items-baseline gap-2">
-                              <span className="text-[#1B4D3E] dark:text-[#52BD99] font-mono" aria-hidden="true">-</span>
+                              <span className="text-[#0A0A0A] dark:text-white font-mono" aria-hidden="true">-</span>
                               <span>{reason}</span>
                             </div>
                           ))}
@@ -658,19 +658,19 @@ export function ConsultationSection({
                       )}
                     </div>
 
-                    <div className="pt-3 border-t border-[#E8E2D6] dark:border-[#26231F] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-stone-600 dark:text-stone-400">
+                    <div className="pt-3 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-neutral-600 dark:text-neutral-400">
                       <div>
-                        <span className="font-semibold text-stone-800 dark:text-stone-200">Arahan potong: </span>
+                        <span className="font-semibold text-neutral-800 dark:text-neutral-200">Arahan potong: </span>
                         {rec.style.barberNote}
                       </div>
                       <div>
-                        <span className="font-semibold text-stone-800 dark:text-stone-200">Tips penataan: </span>
+                        <span className="font-semibold text-neutral-800 dark:text-neutral-200">Tips penataan: </span>
                         {rec.style.stylingTip}
                       </div>
                     </div>
 
                     {/* Alignment Breakdown */}
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-stone-500 dark:text-stone-400 tabular-nums">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-neutral-500 dark:text-neutral-400 tabular-nums">
                       <span>Centroid {rec.centroidAlignment}%</span>
                       <span aria-hidden="true">·</span>
                       <span>Wajah {rec.faceAlignment}%</span>
@@ -681,7 +681,7 @@ export function ConsultationSection({
                       {rec.relatedRuleCodes.length > 0 && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-[#1B4D3E] dark:text-[#52BD99]">Rule {rec.relatedRuleCodes.join(', ')}</span>
+                          <span className="text-[#0A0A0A] dark:text-white">Rule {rec.relatedRuleCodes.join(', ')}</span>
                         </>
                       )}
                     </div>
@@ -706,7 +706,7 @@ export function ConsultationSection({
                 ).map(([varId, val]) => (
                   <div
                     key={varId}
-                    className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl p-5"
+                    className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none p-5"
                   >
                     <MembershipChart
                       variable={FUZZY_VARIABLES[varId]}
@@ -717,16 +717,16 @@ export function ConsultationSection({
                 ))}
               </div>
 
-              <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl overflow-x-auto">
+              <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                  <thead className="bg-[#F3EFE6] dark:bg-[#22201C] border-b border-[#DDD7C9] dark:border-[#2E2B26] text-xs text-stone-600 dark:text-stone-400">
+                  <thead className="bg-[#F5F5F5] dark:bg-[#1A1A1A] border-b border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400">
                     <tr>
                       <th className="py-3 px-4 font-semibold">Variabel Input</th>
                       <th className="py-3 px-4 font-semibold text-right">Nilai Tegas</th>
                       <th className="py-3 px-4 font-semibold">Derajat Keanggotaan μ(x)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E8E2D6] dark:divide-[#26231F] text-xs">
+                  <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800 text-xs">
                     {(
                       [
                         ['faceRatio', inputs.faceRatio],
@@ -737,13 +737,13 @@ export function ConsultationSection({
                       ] as const
                     ).map(([varId, val]) => (
                       <tr key={varId}>
-                        <td className="py-3 px-4 font-medium text-stone-950 dark:text-[#F5F1E8]">
+                        <td className="py-3 px-4 font-medium text-[#0A0A0A] dark:text-white">
                           {FUZZY_VARIABLES[varId].name}
                         </td>
-                        <td className="py-3 px-4 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                        <td className="py-3 px-4 font-mono text-right tabular-nums text-neutral-800 dark:text-neutral-200">
                           {varId === 'faceRatio' ? val.toFixed(2) : val.toFixed(1)}
                         </td>
-                        <td className="py-3 px-4 font-mono tabular-nums text-stone-700 dark:text-stone-300">
+                        <td className="py-3 px-4 font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
                           {Object.entries(result.fuzzification[varId])
                             .map(([term, mu]) => `${term}: ${mu.toFixed(2)}`)
                             .join('  ·  ')}
@@ -759,12 +759,12 @@ export function ConsultationSection({
           {/* TAB 3: Rules & Defuzzification */}
           {activeTab === 'defuzzifikasi' && (
             <div className="space-y-6">
-              <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl p-6 space-y-4">
+              <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none p-6 space-y-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-base font-semibold text-stone-950 dark:text-[#F5F1E8]">
+                  <h3 className="text-base font-semibold text-[#0A0A0A] dark:text-white">
                     Kurva Agregasi & Defuzzifikasi Centroid
                   </h3>
-                  <span className="font-mono text-xs text-stone-600 dark:text-stone-400 tabular-nums">
+                  <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400 tabular-nums">
                     Minimalis {result.outputStrengths.minimalis.toFixed(2)} · Seimbang{' '}
                     {result.outputStrengths.seimbang.toFixed(2)} · Dinamis{' '}
                     {result.outputStrengths.dinamis.toFixed(2)}
@@ -773,46 +773,46 @@ export function ConsultationSection({
 
                 <DefuzzificationChart curve={result.curve} centroid={result.centroid} />
 
-                <div className="pt-4 border-t border-[#E8E2D6] dark:border-[#26231F] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                   <div>
-                    <div className="text-stone-500 dark:text-stone-400">Pembilang (Σ z · μ(z))</div>
-                    <div className="font-mono text-sm font-medium text-stone-950 dark:text-[#F5F1E8] tabular-nums mt-0.5">
+                    <div className="text-neutral-500 dark:text-neutral-400">Pembilang (Σ z · μ(z))</div>
+                    <div className="font-mono text-sm font-medium text-[#0A0A0A] dark:text-white tabular-nums mt-0.5">
                       {result.numeratorSum.toLocaleString('id-ID')}
                     </div>
                   </div>
                   <div>
-                    <div className="text-stone-500 dark:text-stone-400">Penyebut (Σ μ(z))</div>
-                    <div className="font-mono text-sm font-medium text-stone-950 dark:text-[#F5F1E8] tabular-nums mt-0.5">
+                    <div className="text-neutral-500 dark:text-neutral-400">Penyebut (Σ μ(z))</div>
+                    <div className="font-mono text-sm font-medium text-[#0A0A0A] dark:text-white tabular-nums mt-0.5">
                       {result.denominatorSum.toLocaleString('id-ID')}
                     </div>
                   </div>
                   <div>
-                    <div className="text-stone-500 dark:text-stone-400">Hasil akhir (z* = Σ z·μ / Σ μ)</div>
-                    <div className="font-mono text-sm font-semibold text-[#1B4D3E] dark:text-[#52BD99] tabular-nums mt-0.5">
+                    <div className="text-neutral-500 dark:text-neutral-400">Hasil akhir (z* = Σ z·μ / Σ μ)</div>
+                    <div className="font-mono text-sm font-semibold text-[#0A0A0A] dark:text-white tabular-nums mt-0.5">
                       {result.centroid.toFixed(2)} ({result.outputCategoryLabel})
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-[#FAF8F4] dark:bg-[#1A1916] border border-[#DDD7C9] dark:border-[#2E2B26] rounded-xl overflow-hidden">
-                <div className="px-5 py-4 border-b border-[#DDD7C9] dark:border-[#2E2B26] flex items-baseline justify-between gap-2">
-                  <h3 className="text-base font-semibold text-stone-950 dark:text-[#F5F1E8]">
+              <div className="bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-none overflow-hidden">
+                <div className="px-5 py-4 border-b border-neutral-200 dark:border-neutral-800 flex items-baseline justify-between gap-2">
+                  <h3 className="text-base font-semibold text-[#0A0A0A] dark:text-white">
                     Aturan Aktif (α-predikat &gt; 0)
                   </h3>
-                  <span className="text-xs text-stone-500 dark:text-stone-400 tabular-nums">
+                  <span className="text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
                     {result.activeRules.length} aturan terpicu
                   </span>
                 </div>
 
                 {result.activeRules.length === 0 ? (
-                  <div className="p-6 text-sm text-stone-600 dark:text-stone-400">
+                  <div className="p-6 text-sm text-neutral-600 dark:text-neutral-400">
                     Tidak ada aturan yang aktif untuk kombinasi nilai saat ini. Geser parameter untuk memicu aturan fuzzy.
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#F3EFE6] dark:bg-[#22201C] border-b border-[#DDD7C9] dark:border-[#2E2B26] text-stone-600 dark:text-stone-400">
+                      <thead className="bg-[#F5F5F5] dark:bg-[#1A1A1A] border-b border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">
                         <tr>
                           <th className="py-3 px-4 font-semibold">Kode</th>
                           <th className="py-3 px-4 font-semibold">Sumber</th>
@@ -821,24 +821,24 @@ export function ConsultationSection({
                           <th className="py-3 px-4 font-semibold text-right">α-predikat</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E8E2D6] dark:divide-[#26231F]">
+                      <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
                         {result.activeRules.map((ar) => (
-                          <tr key={ar.rule.id} className="hover:bg-[#F3EFE6]/70 dark:bg-[#22201C]/70">
-                            <td className="py-3 px-4 font-mono font-medium text-stone-950 dark:text-[#F5F1E8] whitespace-nowrap">
+                          <tr key={ar.rule.id} className="hover:bg-[#F5F5F5] dark:hover:bg-[#1A1A1A]">
+                            <td className="py-3 px-4 font-mono font-medium text-[#0A0A0A] dark:text-white whitespace-nowrap">
                               {ar.rule.code}
                             </td>
-                            <td className="py-3 px-4 whitespace-nowrap text-stone-600 dark:text-stone-400">
+                            <td className="py-3 px-4 whitespace-nowrap text-neutral-600 dark:text-neutral-400">
                               {ar.rule.source === 'wawancara' ? (
-                                <span className="font-medium text-[#1B4D3E] dark:text-[#52BD99]">Wawancara</span>
+                                <span className="font-medium text-[#0A0A0A] dark:text-white">Wawancara</span>
                               ) : (
                                 'Pendukung'
                               )}
                             </td>
-                            <td className="py-3 px-4 text-stone-700 dark:text-stone-300">
-                              <div className="font-medium text-stone-950 dark:text-[#F5F1E8]">
+                            <td className="py-3 px-4 text-neutral-700 dark:text-neutral-300">
+                              <div className="font-medium text-[#0A0A0A] dark:text-white">
                                 IF {formatRuleAntecedent(ar.rule)}
                               </div>
-                              <div className="font-mono text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 tabular-nums">
+                              <div className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5 tabular-nums">
                                 min(
                                 {ar.premiseDegrees
                                   .map((p) => `${p.variable} ${p.term}: ${p.mu.toFixed(2)}`)
@@ -846,10 +846,10 @@ export function ConsultationSection({
                                 )
                               </div>
                             </td>
-                            <td className="py-3 px-4 capitalize text-stone-800 dark:text-stone-200 whitespace-nowrap">
+                            <td className="py-3 px-4 capitalize text-neutral-800 dark:text-neutral-200 whitespace-nowrap">
                               {ar.rule.output}
                             </td>
-                            <td className="py-3 px-4 font-mono font-semibold text-right text-[#1B4D3E] dark:text-[#52BD99] tabular-nums whitespace-nowrap">
+                            <td className="py-3 px-4 font-mono font-semibold text-right text-[#0A0A0A] dark:text-white tabular-nums whitespace-nowrap">
                               {ar.firingStrength.toFixed(2)}
                             </td>
                           </tr>

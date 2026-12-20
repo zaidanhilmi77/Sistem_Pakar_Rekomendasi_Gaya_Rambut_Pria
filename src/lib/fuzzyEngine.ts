@@ -68,9 +68,9 @@ export const FUZZY_VARIABLES: Record<FuzzyVariableDef['id'], FuzzyVariableDef> =
     step: 0.01,
     description: 'Perbandingan panjang dan lebar wajah (dahi, tulang pipi, serta rahang).',
     terms: [
-      { id: 'lebar', label: 'Lebar', color: '#2A8C70', shape: { kind: 'trap', params: [1.0, 1.0, 1.14, 1.30] } },
-      { id: 'proporsional', label: 'Proporsional', color: '#3B82B8', shape: { kind: 'tri', params: [1.18, 1.38, 1.56] } },
-      { id: 'memanjang', label: 'Memanjang', color: '#C98A32', shape: { kind: 'trap', params: [1.44, 1.60, 1.80, 1.80] } },
+      { id: 'lebar', label: 'Lebar', color: '#737373', shape: { kind: 'trap', params: [1.0, 1.0, 1.14, 1.30] } },
+      { id: 'proporsional', label: 'Proporsional', color: '#2563EB', shape: { kind: 'tri', params: [1.18, 1.38, 1.56] } },
+      { id: 'memanjang', label: 'Memanjang', color: '#DC2626', shape: { kind: 'trap', params: [1.44, 1.60, 1.80, 1.80] } },
     ],
   },
   jawSharpness: {
@@ -82,9 +82,9 @@ export const FUZZY_VARIABLES: Record<FuzzyVariableDef['id'], FuzzyVariableDef> =
     step: 0.1,
     description: '0 sudut lembut/membulat (pipi penuh), 10 rahang dan dahi tegas bersudut (persegi).',
     terms: [
-      { id: 'lembut', label: 'Lembut', color: '#2A8C70', shape: { kind: 'trap', params: [0, 0, 2.2, 4.8] } },
-      { id: 'sedang', label: 'Sedang', color: '#3B82B8', shape: { kind: 'tri', params: [2.8, 5.0, 7.2] } },
-      { id: 'tegas', label: 'Tegas', color: '#C98A32', shape: { kind: 'trap', params: [5.5, 7.8, 10, 10] } },
+      { id: 'lembut', label: 'Lembut', color: '#737373', shape: { kind: 'trap', params: [0, 0, 2.2, 4.8] } },
+      { id: 'sedang', label: 'Sedang', color: '#2563EB', shape: { kind: 'tri', params: [2.8, 5.0, 7.2] } },
+      { id: 'tegas', label: 'Tegas', color: '#DC2626', shape: { kind: 'trap', params: [5.5, 7.8, 10, 10] } },
     ],
   },
   hairTexture: {
@@ -96,9 +96,9 @@ export const FUZZY_VARIABLES: Record<FuzzyVariableDef['id'], FuzzyVariableDef> =
     step: 0.1,
     description: '0 lurus (bisa disisir/diacak), 5 ikal/bergelombang, 10 keriting (volume tidak teratur).',
     terms: [
-      { id: 'lurus', label: 'Lurus', color: '#2A8C70', shape: { kind: 'trap', params: [0, 0, 2.0, 4.3] } },
-      { id: 'bergelombang', label: 'Ikal / Bergelombang', color: '#3B82B8', shape: { kind: 'tri', params: [2.5, 5.2, 7.8] } },
-      { id: 'keriting', label: 'Keriting', color: '#C98A32', shape: { kind: 'trap', params: [6.0, 8.2, 10, 10] } },
+      { id: 'lurus', label: 'Lurus', color: '#737373', shape: { kind: 'trap', params: [0, 0, 2.0, 4.3] } },
+      { id: 'bergelombang', label: 'Ikal / Bergelombang', color: '#2563EB', shape: { kind: 'tri', params: [2.5, 5.2, 7.8] } },
+      { id: 'keriting', label: 'Keriting', color: '#DC2626', shape: { kind: 'trap', params: [6.0, 8.2, 10, 10] } },
     ],
   },
   hairVolume: {
@@ -110,9 +110,9 @@ export const FUZZY_VARIABLES: Record<FuzzyVariableDef['id'], FuzzyVariableDef> =
     step: 0.1,
     description: '0 tipis (rawan terlihat kulit kepala), 5 sedang, 10 tebal/mengembang.',
     terms: [
-      { id: 'tipis', label: 'Tipis', color: '#2A8C70', shape: { kind: 'trap', params: [0, 0, 2.4, 4.8] } },
-      { id: 'sedang', label: 'Sedang', color: '#3B82B8', shape: { kind: 'tri', params: [3.0, 5.2, 7.4] } },
-      { id: 'tebal', label: 'Tebal', color: '#C98A32', shape: { kind: 'trap', params: [5.8, 8.0, 10, 10] } },
+      { id: 'tipis', label: 'Tipis', color: '#737373', shape: { kind: 'trap', params: [0, 0, 2.4, 4.8] } },
+      { id: 'sedang', label: 'Sedang', color: '#2563EB', shape: { kind: 'tri', params: [3.0, 5.2, 7.4] } },
+      { id: 'tebal', label: 'Tebal', color: '#DC2626', shape: { kind: 'trap', params: [5.8, 8.0, 10, 10] } },
     ],
   },
   maintenance: {
@@ -124,9 +124,9 @@ export const FUZZY_VARIABLES: Record<FuzzyVariableDef['id'], FuzzyVariableDef> =
     step: 0.1,
     description: '0 praktis tanpa pomade/styling, 10 rajin menata setiap hari (pomade/powder/blow).',
     terms: [
-      { id: 'praktis', label: 'Praktis', color: '#2A8C70', shape: { kind: 'trap', params: [0, 0, 2.5, 4.8] } },
-      { id: 'sedang', label: 'Sedang', color: '#3B82B8', shape: { kind: 'tri', params: [3.0, 5.2, 7.4] } },
-      { id: 'styling', label: 'Rajin Styling', color: '#C98A32', shape: { kind: 'trap', params: [5.8, 8.0, 10, 10] } },
+      { id: 'praktis', label: 'Praktis', color: '#737373', shape: { kind: 'trap', params: [0, 0, 2.5, 4.8] } },
+      { id: 'sedang', label: 'Sedang', color: '#2563EB', shape: { kind: 'tri', params: [3.0, 5.2, 7.4] } },
+      { id: 'styling', label: 'Rajin Styling', color: '#DC2626', shape: { kind: 'trap', params: [5.8, 8.0, 10, 10] } },
     ],
   },
   styleIndex: {
@@ -138,9 +138,9 @@ export const FUZZY_VARIABLES: Record<FuzzyVariableDef['id'], FuzzyVariableDef> =
     step: 0.5,
     description: 'Output defuzzifikasi Mamdani (0–100) yang menentukan karakter potongan pria ideal.',
     terms: [
-      { id: 'minimalis', label: 'Minimalis', color: '#2A8C70', shape: { kind: 'trap', params: [0, 0, 20, 44] } },
-      { id: 'seimbang', label: 'Seimbang', color: '#3B82B8', shape: { kind: 'tri', params: [28, 50, 72] } },
-      { id: 'dinamis', label: 'Dinamis', color: '#C98A32', shape: { kind: 'trap', params: [56, 80, 100, 100] } },
+      { id: 'minimalis', label: 'Minimalis', color: '#737373', shape: { kind: 'trap', params: [0, 0, 20, 44] } },
+      { id: 'seimbang', label: 'Seimbang', color: '#2563EB', shape: { kind: 'tri', params: [28, 50, 72] } },
+      { id: 'dinamis', label: 'Dinamis', color: '#DC2626', shape: { kind: 'trap', params: [56, 80, 100, 100] } },
     ],
   },
 };

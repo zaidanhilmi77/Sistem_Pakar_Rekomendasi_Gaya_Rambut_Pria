@@ -14,23 +14,21 @@ import { ConsultationSection } from './components/ConsultationSection';
 import { BackwardSection } from './components/BackwardSection';
 import { KnowledgeBaseSection } from './components/KnowledgeBaseSection';
 import { HistorySection } from './components/HistorySection';
-import { StreamlitCodeSection } from './components/StreamlitCodeSection';
 import { ParallaxBackdrop } from './components/ParallaxBackdrop';
 
-type PageView = 'beranda' | 'forward' | 'backward' | 'aturan' | 'riwayat' | 'streamlit';
+type PageView = 'beranda' | 'forward' | 'backward' | 'aturan' | 'riwayat';
 type ThemeMode = 'light' | 'dark';
 
 const HISTORY_STORAGE_KEY = 'rambutpakar_history_v1';
 const THEME_STORAGE_KEY = 'rambutpakar_theme_v1';
 
-// Top Bar Contract: tautan navigasi satu baris
+// Top Bar Contract: tepat 5 tautan navigasi satu baris
 const NAV_ITEMS: Array<{ id: PageView; label: string }> = [
   { id: 'beranda', label: 'Beranda' },
   { id: 'forward', label: 'Forward' },
   { id: 'backward', label: 'Backward' },
   { id: 'aturan', label: 'Basis Aturan' },
   { id: 'riwayat', label: 'Riwayat' },
-  { id: 'streamlit', label: 'Streamlit' },
 ];
 
 function loadInitialHistory(): ConsultationRecord[] {
@@ -151,16 +149,17 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#F5F2EB] dark:bg-[#11110F] text-stone-900 dark:text-[#F3EFE6] transition-colors duration-200">
+    <div className="relative min-h-screen flex flex-col bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F5F5F5] transition-colors duration-200">
       <ParallaxBackdrop />
-      {/* 3-Zone Top Navigation Bar */}
-      <header className="sticky top-0 z-30 bg-[#F5F2EB]/85 dark:bg-[#11110F]/85 backdrop-blur-md border-b border-[#DDD7C9] dark:border-[#2E2B26] transition-colors duration-200">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+
+      {/* Stark Jet-Black 3-Zone Top Navigation Bar (matching Pinterest reference) */}
+      <header className="sticky top-0 z-30 bg-[#080808]/95 backdrop-blur-md border-b border-white/10 text-white">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single text element wordmark */}
           <button
             type="button"
             onClick={() => navigateTo('beranda')}
-            className="font-display text-xl font-semibold tracking-tight text-stone-950 dark:text-[#F5F1E8] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#3FA382]"
+            className="font-display text-lg font-extrabold tracking-[0.06em] uppercase text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             RambutPakar
           </button>
@@ -168,7 +167,7 @@ export default function App() {
           {/* Zone 2: 5 clean single-line text nav links */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-stone-600 dark:text-stone-400"
+            className="hidden md:flex items-center gap-7 text-xs font-semibold tracking-[0.08em] uppercase text-neutral-400"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = view === item.id;
@@ -177,10 +176,10 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => navigateTo(item.id)}
-                  className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`py-2 px-2.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'text-stone-950 dark:text-[#F5F1E8] border-[#1B4D3E] dark:border-[#3FA382]'
-                      : 'border-transparent hover:text-stone-950 dark:hover:text-[#F5F1E8] hover:border-stone-300 dark:hover:border-stone-700'
+                      ? 'bg-white/10 text-white'
+                      : 'hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -196,7 +195,7 @@ export default function App() {
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
               title={theme === 'dark' ? 'Mode terang' : 'Mode gelap'}
-              className="p-2 text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-800 rounded-lg border border-[#D8D1C2] dark:border-[#2E2B26] transition-colors cursor-pointer shrink-0"
+              className="p-2 text-neutral-300 hover:text-white hover:bg-white/10 border border-white/20 transition-colors cursor-pointer shrink-0"
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4" aria-hidden="true" />
@@ -207,14 +206,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo('forward')}
-              className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-semibold text-[#FAF8F4] bg-[#1B4D3E] dark:bg-[#3FA382] dark:text-[#0F1412] rounded-lg hover:bg-[#143B2F] dark:hover:bg-[#52BD99] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#3FA382]"
+              className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#080808] bg-white hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Mulai Forward
             </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden p-2 text-stone-700 dark:text-stone-200 hover:bg-stone-200/70 dark:hover:bg-stone-800 rounded-lg transition-colors cursor-pointer"
+              className="md:hidden p-2 text-neutral-200 hover:text-white hover:bg-white/10 border border-white/20 transition-colors cursor-pointer"
               aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
               aria-expanded={mobileMenuOpen}
             >
@@ -231,17 +230,17 @@ export default function App() {
         {mobileMenuOpen && (
           <nav
             aria-label="Navigasi seluler"
-            className="md:hidden border-t border-[#DDD7C9] dark:border-[#2E2B26] bg-[#FAF8F4] dark:bg-[#1A1916] px-4 py-3 space-y-1"
+            className="md:hidden border-t border-white/10 bg-[#0D0D0D] px-4 py-3 space-y-1"
           >
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => navigateTo(item.id)}
-                className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
+                className={`block w-full text-left px-3 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase transition-colors cursor-pointer ${
                   view === item.id
-                    ? 'bg-[#1B4D3E]/10 dark:bg-[#3FA382]/15 text-[#1B4D3E] dark:text-[#52BD99]'
-                    : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800'
+                    ? 'bg-white text-[#080808]'
+                    : 'text-neutral-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -252,7 +251,13 @@ export default function App() {
       </header>
 
       {/* Main Content Container */}
-      <main className="relative z-10 flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <main
+        className={`relative z-10 flex-1 w-full ${
+          view === 'beranda'
+            ? ''
+            : 'max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-10'
+        }`}
+      >
         {view === 'beranda' && (
           <HomeSection
             onStartForward={() => navigateTo('forward')}
@@ -296,51 +301,45 @@ export default function App() {
             onStartConsultation={() => navigateTo('forward')}
           />
         )}
-
-        {view === 'streamlit' && <StreamlitCodeSection />}
       </main>
 
-      {/* Quiet Editorial Footer */}
-      <footer className="relative z-10 border-t border-[#DDD7C9] dark:border-[#2E2B26] bg-[#EFEBE1]/80 dark:bg-[#161513]/85 backdrop-blur-xs transition-colors duration-200">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-600 dark:text-stone-400">
+      {/* Stark Monochrome Footer */}
+      <footer className="relative z-10 bg-[#080808] text-neutral-400 border-t border-white/10">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div>
-            RambutPakar — Sistem Pakar Gaya Rambut Pria · Foto referensi asli dari Pexels
+            <span className="font-display font-bold tracking-[0.06em] uppercase text-white mr-2">
+              RambutPakar
+            </span>
+            <span>Sistem Pakar Gaya Rambut Pria · Foto referensi asli dari Pexels</span>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6 font-medium tracking-[0.04em]">
             <button
               type="button"
               onClick={() => navigateTo('forward')}
-              className="hover:text-stone-950 dark:hover:text-[#F5F1E8] transition-colors cursor-pointer"
+              className="hover:text-white transition-colors cursor-pointer"
             >
               Forward
             </button>
             <button
               type="button"
               onClick={() => navigateTo('backward')}
-              className="hover:text-stone-950 dark:hover:text-[#F5F1E8] transition-colors cursor-pointer"
+              className="hover:text-white transition-colors cursor-pointer"
             >
               Backward
             </button>
             <button
               type="button"
               onClick={() => navigateTo('aturan')}
-              className="hover:text-stone-950 dark:hover:text-[#F5F1E8] transition-colors cursor-pointer"
+              className="hover:text-white transition-colors cursor-pointer"
             >
               Basis Aturan
             </button>
             <button
               type="button"
               onClick={() => navigateTo('riwayat')}
-              className="hover:text-stone-950 dark:hover:text-[#F5F1E8] transition-colors cursor-pointer tabular-nums"
+              className="hover:text-white transition-colors cursor-pointer tabular-nums"
             >
               Riwayat ({history.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('streamlit')}
-              className="hover:text-stone-950 dark:hover:text-[#F5F1E8] transition-colors cursor-pointer"
-            >
-              Kode Streamlit
             </button>
           </div>
         </div>

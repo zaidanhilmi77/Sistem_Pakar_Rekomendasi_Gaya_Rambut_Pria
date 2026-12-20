@@ -18,8 +18,8 @@ export function FaceShapeIcon({ shape, active = false }: FaceShapeIconProps) {
       viewBox="0 0 48 48"
       className={`w-9 h-9 shrink-0 transition-colors ${
         active
-          ? 'stroke-[#1B4D3E] dark:stroke-[#3FA382] fill-[#1B4D3E]/12 dark:fill-[#3FA382]/16'
-          : 'stroke-stone-500 dark:stroke-stone-400 fill-stone-400/10 dark:fill-stone-700/20'
+          ? 'stroke-[#0A0A0A] dark:stroke-white fill-[#0A0A0A]/10 dark:fill-white/15'
+          : 'stroke-neutral-400 dark:stroke-neutral-500 fill-neutral-400/10 dark:fill-neutral-700/20'
       }`}
       aria-hidden="true"
     >

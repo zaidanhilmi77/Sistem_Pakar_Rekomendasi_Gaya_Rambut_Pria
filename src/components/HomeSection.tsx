@@ -1,8 +1,15 @@
 import { useEffect, useRef } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { CRAFT_IMAGE, HAIRSTYLES, HERO_IMAGE } from '../data/hairstyles';
+import { ArrowRight, ArrowUpRight, Scissors } from 'lucide-react';
+import { HAIRSTYLES, HERO_IMAGE } from '../data/hairstyles';
 import { FUZZY_RULES } from '../lib/fuzzyEngine';
 import { StyleCardVisual } from './StyleCardVisual';
+import {
+  BarberPoleComposition,
+  FeatureBarberChairIcon,
+  FeatureBarberShearsIcon,
+  FeatureStraightRazorIcon,
+  HeroBarbershopCrest,
+} from './BarberArtwork';
 
 interface HomeSectionProps {
   onStartForward: () => void;
@@ -20,14 +27,32 @@ const FEATURED_IDS = [
   'two-block-korean',
 ];
 
+const HERO_LEFT_PHOTO = '/src/assets/images/real_french_crop.jpg';
+const HERO_RIGHT_PHOTO = '/src/assets/images/real_quiff.jpg';
+
+const STRIP_STYLES: Array<{
+  id: string;
+  label: string;
+  styleClass: string;
+  showIcon?: boolean;
+}> = [
+  { id: 'textured-crop', label: 'French Crop', styleClass: 'font-display font-black tracking-[0.06em] uppercase text-sm' },
+  { id: 'taper-quiff', label: 'Taper Quiff', styleClass: 'font-sans font-bold tracking-[0.22em] uppercase text-xs' },
+  { id: 'side-part-classic', label: 'Side Part', styleClass: 'font-display font-bold tracking-[0.08em] uppercase text-sm', showIcon: true },
+  { id: 'curly-taper-top', label: 'Curly Taper', styleClass: 'font-display font-black tracking-[0.14em] uppercase text-xs' },
+  { id: 'modern-mullet', label: 'Modern Mullet', styleClass: 'font-sans font-extrabold italic tracking-[0.02em] text-base' },
+  { id: 'two-block-korean', label: 'Two Block', styleClass: 'font-mono font-medium tracking-[0.12em] uppercase text-xs' },
+];
+
 export function HomeSection({
   onStartForward,
   onOpenBackward,
   onOpenRules,
   onTestStyle,
 }: HomeSectionProps) {
-  const heroImgRef = useRef<HTMLImageElement>(null);
-  const craftImgRef = useRef<HTMLImageElement>(null);
+  const leftImgRef = useRef<HTMLImageElement>(null);
+  const rightImgRef = useRef<HTMLImageElement>(null);
+  const studioImgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const prefersReduced =
@@ -38,16 +63,20 @@ export function HomeSection({
     let rafId = 0;
     const update = () => {
       const y = window.scrollY || 0;
-      if (heroImgRef.current) {
-        const offset = Math.min(Math.max(y * 0.08, -24), 48);
-        heroImgRef.current.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.08)`;
+      if (leftImgRef.current) {
+        const offset = Math.min(Math.max(y * 0.08, -18), 38);
+        leftImgRef.current.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.08)`;
       }
-      if (craftImgRef.current) {
-        const rect = craftImgRef.current.parentElement?.getBoundingClientRect();
+      if (rightImgRef.current) {
+        const offset = Math.min(Math.max(-y * 0.06, -34), 20);
+        rightImgRef.current.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.08)`;
+      }
+      if (studioImgRef.current) {
+        const rect = studioImgRef.current.parentElement?.getBoundingClientRect();
         if (rect) {
           const centerDelta = rect.top + rect.height / 2 - window.innerHeight / 2;
-          const offset = Math.min(Math.max(-centerDelta * 0.06, -30), 30);
-          craftImgRef.current.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.1)`;
+          const offset = Math.min(Math.max(-centerDelta * 0.05, -26), 26);
+          studioImgRef.current.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.08)`;
         }
       }
       rafId = 0;
@@ -70,261 +99,358 @@ export function HomeSection({
   );
 
   return (
-    <div className="space-y-20 pb-16 animate-editorial-in">
-      {/* Editorial Hero Split */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch pt-3">
-        <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-          <p className="text-sm font-medium text-[#1B4D3E] dark:text-[#4BB894]">
-            Sistem Pakar Pangkas Rambut Pria · Fuzzy Mamdani
-          </p>
+    <div className="animate-editorial-in">
+      {/* 1. Full-Bleed Jet-Black Poster Hero (Symmetrical 3-Column Blade Hub Composition) */}
+      <section className="relative bg-[#080808] text-white overflow-hidden">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+            {/* Left Portrait Frame */}
+            <div className="lg:col-span-3 space-y-3 order-2 lg:order-1">
+              <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-300">
+                Potongan Presisi
+              </p>
+              <div className="relative overflow-hidden bg-neutral-900 aspect-[3/4] max-h-[420px] w-full">
+                <img
+                  ref={leftImgRef}
+                  src={HERO_LEFT_PHOTO}
+                  alt="Barber sedang memangkas fade samping pada pelanggan pria"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-[50%_22%] will-change-transform scale-[1.08]"
+                />
+              </div>
+            </div>
 
-          <h1
-            className="font-display text-stone-950 dark:text-[#F5F1E8] font-semibold tracking-[-0.02em] leading-[1.06] max-w-2xl"
-            style={{
-              fontSize: 'clamp(2.4rem, 4.1vw, 3.85rem)',
-              textWrap: 'balance',
-            }}
-          >
-            Potongan yang pas mengikuti{' '}
-            <em className="italic font-medium text-[#1B4D3E] dark:text-[#52BD99]">
-              proporsi wajah
-            </em>{' '}
-            asli Anda
-          </h1>
+            {/* Center Crest + Headline + Signature Split Outline Button */}
+            <div className="lg:col-span-6 text-center space-y-6 px-2 sm:px-6 order-1 lg:order-2">
+              <HeroBarbershopCrest />
 
-          <p className="text-base text-stone-600 dark:text-stone-300 leading-relaxed max-w-[58ch]">
-            Disusun dari wawancara langsung bersama praktisi barbershop
-            (Bontang/Samarinda). Memadukan Fuzzy Mamdani dengan Forward &amp; Backward
-            Chaining untuk membaca bentuk wajah, ketebalan rambut, arah tumbuh, bentuk
-            kepala belakang, hingga saran gradasi yang jujur.
-          </p>
+              <div className="space-y-3">
+                <h1
+                  className="font-display font-extrabold text-white tracking-[-0.02em] leading-[1.06] max-w-xl mx-auto"
+                  style={{
+                    fontSize: 'clamp(2.25rem, 4.1vw, 3.65rem)',
+                    textWrap: 'balance',
+                  }}
+                >
+                  Rekomendasi Gaya Rambut Pria
+                </h1>
+                <p className="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-md mx-auto">
+                  Sistem pakar pangkas rambut berbasis Fuzzy Mamdani, Forward, dan Backward
+                  Chaining dari hasil wawancara praktisi barbershop.
+                </p>
+              </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                {/* Signature split-box outline button matching the reference */}
+                <button
+                  type="button"
+                  onClick={onStartForward}
+                  className="group inline-flex items-stretch border border-white/65 hover:border-white text-white text-xs font-semibold tracking-[0.06em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span className="px-6 py-3 flex items-center group-hover:bg-white group-hover:text-[#080808] transition-colors">
+                    Mulai Forward
+                  </span>
+                  <span className="px-3.5 py-3 border-l border-white/65 group-hover:border-white group-hover:bg-white group-hover:text-[#080808] flex items-center transition-colors">
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onOpenBackward}
+                  className="px-4 py-3 text-xs font-semibold tracking-[0.06em] text-neutral-300 hover:text-white underline underline-offset-4 decoration-white/35 hover:decoration-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Uji Backward
+                </button>
+              </div>
+            </div>
+
+            {/* Right Portrait Frame */}
+            <div className="lg:col-span-3 space-y-3 order-3 lg:order-3">
+              <div className="relative overflow-hidden bg-neutral-900 aspect-[3/4] max-h-[420px] w-full">
+                <img
+                  ref={rightImgRef}
+                  src={HERO_RIGHT_PHOTO}
+                  alt="Profil potongan rambut pria quiff modern dengan latar gelap studio"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-[50%_18%] will-change-transform scale-[1.08]"
+                />
+              </div>
+              <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-300 text-right">
+                Wawancara Praktisi
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Sharp 6-Cell Interactive Model Strip (matching the reference badge bar) */}
+      <section
+        aria-label="Akses cepat model rambut populer"
+        className="bg-neutral-200 dark:bg-neutral-800 border-y border-neutral-200 dark:border-neutral-800"
+      >
+        <div className="max-w-[1320px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-neutral-200 dark:bg-neutral-800 lg:border-x lg:border-neutral-200 lg:dark:border-neutral-800">
+          {STRIP_STYLES.map((item) => (
             <button
+              key={item.id}
               type="button"
-              onClick={onStartForward}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#FAF8F4] bg-[#1B4D3E] hover:bg-[#143B2F] dark:bg-[#3FA382] dark:hover:bg-[#52BD99] dark:text-[#0F1412] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#3FA382]"
+              onClick={() => onTestStyle(item.id)}
+              title={`Uji kecocokan ${item.label} di menu Backward`}
+              className="group h-20 px-4 flex items-center justify-center gap-2 bg-white dark:bg-[#121212] text-[#0A0A0A] dark:text-[#F5F5F5] hover:bg-[#0A0A0A] hover:text-white dark:hover:bg-white dark:hover:text-[#0A0A0A] transition-colors cursor-pointer"
             >
-              Mulai Forward
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              {item.showIcon && (
+                <Scissors className="w-3.5 h-3.5 opacity-70 shrink-0" aria-hidden="true" />
+              )}
+              <span className={`${item.styleClass} whitespace-nowrap truncate`}>
+                {item.label}
+              </span>
             </button>
-            <button
-              type="button"
-              onClick={onOpenBackward}
-              className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-stone-800 dark:text-stone-200 bg-transparent border border-[#CFC8B9] dark:border-[#3A352E] rounded-lg hover:bg-stone-200/50 dark:hover:bg-stone-800/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Centered 3-Column Feature Row with Monochrome Engraving Illustrations */}
+      <section className="py-20 lg:py-24 bg-white/88 dark:bg-[#0D0D0D]/88 backdrop-blur-[2px]">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          <div className="text-center space-y-2.5 max-w-xl mx-auto">
+            <p className="text-xs font-semibold tracking-[0.1em] uppercase text-neutral-500 dark:text-neutral-400">
+              Mengapa RambutPakar
+            </p>
+            <h2
+              className="font-display text-3xl sm:text-4xl font-extrabold text-[#0A0A0A] dark:text-white tracking-tight leading-tight"
+              style={{ textWrap: 'balance' }}
             >
-              Uji Backward
-            </button>
+              Kenali cara kerja sistem pakar kami.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-10">
+            {/* Feature 1 */}
+            <div className="text-center space-y-4">
+              <FeatureBarberShearsIcon />
+              <div className="space-y-2">
+                <h3 className="font-display text-base font-extrabold tracking-[0.04em] uppercase text-[#0A0A0A] dark:text-white">
+                  Forward &amp; Fuzzy
+                </h3>
+                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xs mx-auto">
+                  Ubah kondisi wajah, ketebalan, dan kebiasaan styling Anda menjadi peringkat
+                  potongan terukur berbasis metode centroid Mamdani.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onStartForward}
+                className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.04em] text-[#0A0A0A] dark:text-white hover:text-[#C81E1E] dark:hover:text-[#F87171] transition-colors cursor-pointer"
+              >
+                Buka Forward
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Feature 2 */}
+            <div className="text-center space-y-4">
+              <FeatureBarberChairIcon />
+              <div className="space-y-2">
+                <h3 className="font-display text-base font-extrabold tracking-[0.04em] uppercase text-[#0A0A0A] dark:text-white">
+                  Uji Backward
+                </h3>
+                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xs mx-auto">
+                  Sudah punya model incaran? Telusuri mundur syarat aturan untuk memastikan
+                  apakah potongan itu benar-benar cocok untuk rambut Anda.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenBackward}
+                className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.04em] text-[#0A0A0A] dark:text-white hover:text-[#C81E1E] dark:hover:text-[#F87171] transition-colors cursor-pointer"
+              >
+                Buka Backward
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="text-center space-y-4">
+              <FeatureStraightRazorIcon />
+              <div className="space-y-2">
+                <h3 className="font-display text-base font-extrabold tracking-[0.04em] uppercase text-[#0A0A0A] dark:text-white">
+                  Aturan Wawancara
+                </h3>
+                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xs mx-auto">
+                  Didukung 7 aturan inti hasil wawancara praktisi barbershop beserta catatan
+                  gradasi samping dan peringatan honest-check.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenRules}
+                className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.04em] text-[#0A0A0A] dark:text-white hover:text-[#C81E1E] dark:hover:text-[#F87171] transition-colors cursor-pointer"
+              >
+                Lihat Aturan
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Alternating Light Gray Story Split (Barber Pole + Crossed Tools & Stats) */}
+      <section className="py-20 lg:py-24 bg-[#F4F4F4]/92 dark:bg-[#141414]/92 border-y border-neutral-200 dark:border-neutral-800 backdrop-blur-[2px]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6">
+            <BarberPoleComposition />
+          </div>
+
+          <div className="lg:col-span-6 space-y-7">
+            <div className="space-y-3">
+              <p className="text-xs font-semibold tracking-[0.1em] uppercase text-neutral-500 dark:text-neutral-400">
+                Sumber Pengetahuan
+              </p>
+              <h2
+                className="font-display text-3xl sm:text-4xl font-extrabold text-[#0A0A0A] dark:text-white tracking-tight leading-[1.1]"
+                style={{ textWrap: 'balance' }}
+              >
+                Dirancang dari wawancara praktisi barber.
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-[54ch]">
+                Setiap rekomendasi mempertimbangkan proporsi 4 bentuk wajah, ketebalan dan
+                pola rambut, arah tumbuh alami, bentuk kepala belakang, serta gradasi
+                samping (taper, low fade, mid fade) dari sesi wawancara langsung di Bontang/Samarinda.
+              </p>
+            </div>
+
+            <div className="border-t border-neutral-300 dark:border-neutral-700 pt-7 grid grid-cols-2 sm:grid-cols-4 gap-6">
+              <div>
+                <div className="text-xs text-neutral-500 dark:text-neutral-400">Bentuk wajah</div>
+                <div className="font-display text-3xl font-extrabold text-[#0A0A0A] dark:text-white tabular-nums mt-1">
+                  4
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-neutral-500 dark:text-neutral-400">Aturan inti</div>
+                <div className="font-display text-3xl font-extrabold text-[#0A0A0A] dark:text-white tabular-nums mt-1">
+                  7
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-neutral-500 dark:text-neutral-400">Total fuzzy</div>
+                <div className="font-display text-3xl font-extrabold text-[#0A0A0A] dark:text-white tabular-nums mt-1">
+                  {FUZZY_RULES.length}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-neutral-500 dark:text-neutral-400">Model pria</div>
+                <div className="font-display text-3xl font-extrabold text-[#0A0A0A] dark:text-white tabular-nums mt-1">
+                  {HAIRSTYLES.length}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Sharp Monochrome Lookbook Gallery (Real Human Photographs) */}
+      <section className="py-20 lg:py-24 bg-white/88 dark:bg-[#0D0D0D]/88 backdrop-blur-[2px]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-5">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.1em] uppercase text-neutral-500 dark:text-neutral-400 mb-1.5">
+                Katalog Pilihan
+              </p>
+              <h2 className="font-display text-3xl font-extrabold text-[#0A0A0A] dark:text-white tracking-tight">
+                Referensi potongan nyata
+              </h2>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+                Pilih model di bawah untuk langsung menguji kecocokannya lewat menu Backward.
+              </p>
+            </div>
             <button
               type="button"
               onClick={onOpenRules}
-              className="inline-flex items-center gap-1 px-2 py-3 text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-[#F5F1E8] underline decoration-stone-300 dark:decoration-stone-700 underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="text-xs font-bold tracking-[0.06em] uppercase text-[#0A0A0A] dark:text-white hover:text-[#C81E1E] dark:hover:text-[#F87171] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
-              Basis Aturan
+              Semua {HAIRSTYLES.length} model
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
-        </div>
 
-        <div className="lg:col-span-6 relative rounded-2xl overflow-hidden bg-stone-800 min-h-[320px] lg:min-h-[430px]">
-          <img
-            ref={heroImgRef}
-            src={HERO_IMAGE}
-            alt="Interior barbershop klasik dengan kursi kulit hijau tua dan lantai papan catur"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center lg:h-full will-change-transform scale-[1.08]"
-          />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/35 to-transparent flex items-end justify-between p-5 text-[#F5F2EB]">
-            <div>
-              <p className="text-xs font-medium text-white/95">Studio Barbershop Klasik</p>
-              <p className="text-[11px] text-white/75 mt-0.5">
-                Foto asli dokumentasi · Referensi katalog potongan pria
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+            {featuredStyles.map((style) => (
+              <button
+                key={style.id}
+                type="button"
+                onClick={() => onTestStyle(style.id)}
+                className="group text-left flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] dark:focus-visible:outline-white"
+              >
+                <div className="overflow-hidden bg-neutral-200 dark:bg-neutral-800 w-full border border-neutral-200 dark:border-neutral-800">
+                  <StyleCardVisual style={style} aspectClass="aspect-[4/3]" />
+                </div>
+
+                <div className="pt-4 space-y-1.5 w-full">
+                  <div className="flex items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                    <span>
+                      <span className="capitalize">{style.length}</span>
+                      <span className="mx-1.5" aria-hidden="true">·</span>
+                      <span>{style.fadeType}</span>
+                    </span>
+                    <span className="font-mono tabular-nums text-[#0A0A0A] dark:text-neutral-300">
+                      z {style.targetStyleIndex}
+                    </span>
+                  </div>
+
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-lg font-extrabold tracking-tight text-[#0A0A0A] dark:text-white group-hover:text-[#C81E1E] dark:group-hover:text-[#F87171] transition-colors">
+                      {style.name}
+                    </h3>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-neutral-400 dark:text-neutral-500 group-hover:text-[#0A0A0A] dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-2">
+                    {style.summary}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Wide Studio Showcase Banner (preserving our real classic barbershop interior photo) */}
+          <div className="relative overflow-hidden bg-neutral-900 min-h-[260px] sm:min-h-[320px] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-7 relative overflow-hidden min-h-[240px]">
+              <img
+                ref={studioImgRef}
+                src={HERO_IMAGE}
+                alt="Interior barbershop klasik dengan kursi kulit dan lantai papan catur hitam putih"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="w-full h-full object-cover object-center will-change-transform scale-[1.08]"
+              />
+            </div>
+            <div className="lg:col-span-5 bg-[#080808] text-white p-8 sm:p-10 flex flex-col justify-center space-y-5">
+              <p className="text-xs font-semibold tracking-[0.1em] uppercase text-neutral-400">
+                Siap Konsultasi
               </p>
-            </div>
-            <span className="font-mono text-[11px] text-white/80 tabular-nums shrink-0">
-              {HAIRSTYLES.length} Model
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* Open Hairline Metric Band (Anti-Slop — No Boxed Islands) */}
-      <section
-        aria-label="Ringkasan sistem"
-        className="grid grid-cols-2 lg:grid-cols-4 border-y border-[#D8D1C2] dark:border-[#2E2B26] divide-y lg:divide-y-0 lg:divide-x divide-[#D8D1C2] dark:divide-[#2E2B26]"
-      >
-        <div className="py-6 px-4 sm:px-6">
-          <div className="font-display text-4xl font-semibold text-stone-950 dark:text-[#F5F1E8] tabular-nums">
-            4
-          </div>
-          <div className="text-sm text-stone-600 dark:text-stone-400 mt-1.5">
-            Bentuk wajah hasil wawancara
-          </div>
-        </div>
-        <div className="py-6 px-4 sm:px-6">
-          <div className="font-display text-4xl font-semibold text-stone-950 dark:text-[#F5F1E8] tabular-nums">
-            7
-          </div>
-          <div className="text-sm text-stone-600 dark:text-stone-400 mt-1.5">
-            Aturan inti praktisi barber
-          </div>
-        </div>
-        <div className="py-6 px-4 sm:px-6">
-          <div className="font-display text-4xl font-semibold text-stone-950 dark:text-[#F5F1E8] tabular-nums">
-            {FUZZY_RULES.length}
-          </div>
-          <div className="text-sm text-stone-600 dark:text-stone-400 mt-1.5">
-            Total aturan IF-THEN fuzzy
-          </div>
-        </div>
-        <div className="py-6 px-4 sm:px-6">
-          <div className="font-display text-4xl font-semibold text-stone-950 dark:text-[#F5F1E8] tabular-nums">
-            {HAIRSTYLES.length}
-          </div>
-          <div className="text-sm text-stone-600 dark:text-stone-400 mt-1.5">
-            Referensi foto pria asli
-          </div>
-        </div>
-      </section>
-
-      {/* Craft & Method Editorial Split */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-        <div className="lg:col-span-5 relative rounded-2xl overflow-hidden bg-stone-800 min-h-[280px]">
-          <img
-            ref={craftImgRef}
-            src={CRAFT_IMAGE}
-            alt="Barber memangkas bagian samping rambut pelanggan pria dengan clipper di barbershop"
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            className="w-full h-full object-cover object-center lg:h-full will-change-transform scale-[1.1]"
-          />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/30 to-transparent flex items-end p-5">
-            <p className="text-xs text-white/90 leading-snug">
-              Gradasi samping &amp; arah tumbuh rambut dicek sebelum menentukan tinggi potongan.
-            </p>
-          </div>
-        </div>
-
-        <div className="lg:col-span-7 flex flex-col justify-between gap-6">
-          <div>
-            <h2 className="font-display text-3xl font-semibold text-stone-950 dark:text-[#F5F1E8] tracking-tight">
-              Cara kerja yang jujur dan bisa ditelusuri
-            </h2>
-            <p className="text-sm text-stone-600 dark:text-stone-400 mt-2 max-w-[60ch]">
-              Bukan tebak-tebakan acak. Setiap saran potongan dihitung dari kurva keanggotaan,
-              aturan wawancara narasumber, serta verifikasi dua arah.
-            </p>
-          </div>
-
-          <div className="divide-y divide-[#D8D1C2] dark:divide-[#2E2B26] border-t border-b border-[#D8D1C2] dark:border-[#2E2B26]">
-            <div className="py-5 grid grid-cols-12 gap-4 items-baseline">
-              <span className="col-span-2 sm:col-span-1 font-mono text-xs text-[#9A6B2F] dark:text-[#D4A359] tabular-nums">
-                01
-              </span>
-              <div className="col-span-10 sm:col-span-11 space-y-1">
-                <h3 className="text-base font-semibold text-stone-950 dark:text-[#F5F1E8]">
-                  Input &amp; Fuzzifikasi
-                </h3>
-                <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                  Masukkan rasio wajah, ketegasan rahang, jenis dan ketebalan rambut, hingga
-                  kebiasaan penataan. Nilai tegas dipetakan ke derajat keanggotaan segitiga dan trapesium.
-                </p>
-              </div>
-            </div>
-
-            <div className="py-5 grid grid-cols-12 gap-4 items-baseline">
-              <span className="col-span-2 sm:col-span-1 font-mono text-xs text-[#9A6B2F] dark:text-[#D4A359] tabular-nums">
-                02
-              </span>
-              <div className="col-span-10 sm:col-span-11 space-y-1">
-                <h3 className="text-base font-semibold text-stone-950 dark:text-[#F5F1E8]">
-                  Fuzzy Mamdani, Forward &amp; Backward
-                </h3>
-                <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                  Jalankan inferensi Min-Max, telusuri penalaran maju dari fakta ke rekomendasi,
-                  atau uji mundur apakah model idaman Anda benar-benar sesuai kondisi rambut.
-                </p>
-              </div>
-            </div>
-
-            <div className="py-5 grid grid-cols-12 gap-4 items-baseline">
-              <span className="col-span-2 sm:col-span-1 font-mono text-xs text-[#9A6B2F] dark:text-[#D4A359] tabular-nums">
-                03
-              </span>
-              <div className="col-span-10 sm:col-span-11 space-y-1">
-                <h3 className="text-base font-semibold text-stone-950 dark:text-[#F5F1E8]">
-                  Defuzzifikasi &amp; Catatan Barber
-                </h3>
-                <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                  Metode centroid menghasilkan indeks 0–100 untuk memeringkat potongan terbaik,
-                  lengkap dengan saran gradasi samping dan kombinasi yang sebaiknya dihindari.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive Lookbook Gallery with Real Human Photographs */}
-      <section className="space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D8D1C2] dark:border-[#2E2B26] pb-4">
-          <div>
-            <h2 className="font-display text-3xl font-semibold text-stone-950 dark:text-[#F5F1E8] tracking-tight">
-              Referensi potongan nyata
-            </h2>
-            <p className="text-sm text-stone-600 dark:text-stone-400 mt-1">
-              Klik model mana saja untuk langsung menguji kecocokannya dengan wajah Anda di menu Backward.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onOpenRules}
-            className="text-sm font-medium text-[#1B4D3E] dark:text-[#52BD99] hover:opacity-80 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-opacity"
-          >
-            Lihat semua {HAIRSTYLES.length} model
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-          {featuredStyles.map((style) => (
-            <button
-              key={style.id}
-              type="button"
-              onClick={() => onTestStyle(style.id)}
-              className="group text-left flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#3FA382] rounded-xl"
-            >
-              <div className="rounded-xl overflow-hidden bg-stone-200 dark:bg-stone-800 w-full">
-                <StyleCardVisual style={style} aspectClass="aspect-[4/3]" />
-              </div>
-
-              <div className="pt-3.5 space-y-1.5 w-full">
-                <div className="flex items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
-                  <span>
-                    <span className="capitalize">{style.length}</span>
-                    <span className="mx-1.5" aria-hidden="true">·</span>
-                    <span>{style.fadeType}</span>
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">
+                Temukan potongan yang paling jujur dengan proporsi Anda.
+              </h3>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={onStartForward}
+                  className="group inline-flex items-stretch border border-white/65 hover:border-white text-white text-xs font-semibold tracking-[0.06em] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span className="px-5 py-3 flex items-center group-hover:bg-white group-hover:text-[#080808] transition-colors">
+                    Mulai Analisis Forward
                   </span>
-                  <span className="font-mono tabular-nums text-[#9A6B2F] dark:text-[#D4A359]">
-                    z {style.targetStyleIndex}
+                  <span className="px-3.5 py-3 border-l border-white/65 group-hover:border-white group-hover:bg-white group-hover:text-[#080808] flex items-center transition-colors">
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </span>
-                </div>
-
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-display text-xl font-semibold text-stone-950 dark:text-[#F5F1E8] group-hover:text-[#1B4D3E] dark:group-hover:text-[#52BD99] transition-colors">
-                    {style.name}
-                  </h3>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-stone-400 dark:text-stone-500 group-hover:text-[#1B4D3E] dark:group-hover:text-[#52BD99] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-2">
-                  {style.summary}
-                </p>
+                </button>
               </div>
-            </button>
-          ))}
+            </div>
+          </div>
         </div>
       </section>
     </div>

@@ -45,7 +45,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     barberNote: 'Taper fade samping dengan gunting tekstur di atas dan poni pendek jatuh ke depan menutupi dahi.',
     avoidIf: 'Jika rambut sangat tipis, jangan ditipiskan agresif agar kulit kepala di dahi tidak terlihat tembus.',
     imageUrl: '/src/assets/images/real_french_crop.jpg',
-    accentTone: 'from-stone-900 to-stone-700',
+    accentTone: 'from-neutral-950 to-neutral-800',
     interviewNote: 'Disebut narasumber cocok untuk pelanggan berdahi lebar.',
   },
   {
@@ -66,7 +66,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     barberNote: 'Pertahankan panjang atas 6–8 cm agar mudah diangkat, samping dirapikan taper halus mengikuti tulang kepala.',
     avoidIf: 'Kurang ideal bila rambut masih terlalu pendek atau arah tumbuh cenderung keras ke depan.',
     imageUrl: '/src/assets/images/real_quiff.jpg',
-    accentTone: 'from-[#1B4D3E] to-stone-800',
+    accentTone: 'from-neutral-900 to-neutral-700',
     interviewNote: 'Lebih mudah dibentuk jika panjang rambut cukup dan arah tumbuh sesuai.',
   },
   {
@@ -87,7 +87,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     barberNote: 'Panjang atas 6–7 cm dengan gradasi samping halus dan bagian belakang dirapikan mengikuti bentuk kepala.',
     avoidIf: 'Jika sebelumnya disisir ke arah lain, rambut butuh masa adaptasi sebelum belahan jatuh sempurna.',
     imageUrl: '/src/assets/images/real_side_part.jpg',
-    accentTone: 'from-stone-900 to-[#1B4D3E]',
+    accentTone: 'from-neutral-950 to-neutral-700',
   },
   {
     id: 'curly-taper-top',
@@ -106,7 +106,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     stylingTip: 'Gunakan curl cream atau leave-in conditioner saat rambut lembap; hindari menyisir saat kering.',
     barberNote: 'Kurangi bulk berlebih di area samping dan jaga transisi taper halus supaya bagian samping tidak mengembang.',
     imageUrl: '/src/assets/images/real_curly_taper.jpg',
-    accentTone: 'from-[#163D31] to-stone-700',
+    accentTone: 'from-neutral-900 to-neutral-800',
     interviewNote: 'Pada rambut ikal/bergelombang atau keriting, taper membantu volume tidak liar.',
   },
   {
@@ -126,7 +126,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     stylingTip: 'Cukup acak ringan dengan jari dan sedikit hair powder atau clay matte tanpa perlu blow lama.',
     barberNote: 'Samping pendek rapi (taper/low fade), jaga bagian belakang tetap menyatu halus mengikuti bentuk tengkuk.',
     imageUrl: '/src/assets/images/real_mullet.jpg',
-    accentTone: 'from-[#1B4D3E] to-stone-800',
+    accentTone: 'from-neutral-900 to-neutral-700',
     interviewNote: 'Model pria paling sering diminta di barbershop menurut narasumber.',
   },
   {
@@ -146,7 +146,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     stylingTip: 'Fleksibel dipakai natural tanpa produk maupun dirapikan dengan pomade atau hair powder ringan.',
     barberNote: 'Model andalan paling aman: taper samping rapi tidak terlalu tipis, panjang atas medium proporsional.',
     imageUrl: '/src/assets/images/real_taper_medium.jpg',
-    accentTone: 'from-stone-800 to-[#1B4D3E]',
+    accentTone: 'from-neutral-900 to-neutral-700',
     interviewNote: 'Direkomendasikan narasumber untuk semua bentuk wajah (keyakinan 70–80%).',
   },
   {
@@ -166,7 +166,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     stylingTip: 'Gunakan hair powder sangat tipis untuk tekstur lembut tanpa memisahkan helaian terlalu lebar.',
     barberNote: 'Hindari fade tinggi dan penipisan agresif; rapikan samping dengan taper lembut dan jaga poni cukup penuh.',
     imageUrl: '/src/assets/images/real_medium_crop.jpg',
-    accentTone: 'from-stone-800 to-stone-600',
+    accentTone: 'from-neutral-900 to-neutral-700',
     interviewNote: 'Aturan langsung R5 narasumber untuk wajah lonjong + rambut tipis.',
   },
   {
@@ -186,7 +186,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     stylingTip: 'Cukup rapikan dengan tangan atau sedikit matte paste ringan di bagian depan.',
     barberNote: 'Jaga sisi samping tidak terlalu tipis (hindari skin tinggi) agar siluet wajah persegi tetap seimbang.',
     imageUrl: '/src/assets/images/real_crew_cut.jpg',
-    accentTone: 'from-stone-900 to-stone-600',
+    accentTone: 'from-neutral-950 to-neutral-700',
     interviewNote: 'Aturan langsung R3 narasumber untuk wajah persegi.',
   },
   {
@@ -206,7 +206,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     stylingTip: 'Gunakan sisir bulat dan udara hangat untuk memberi sedikit lengkungan natural pada poni.',
     barberNote: 'Jaga layer atas cukup bervolume dan jatuh menutup sebagian dahi untuk menyeimbangkan panjang wajah.',
     imageUrl: '/src/assets/images/real_two_block.jpg',
-    accentTone: 'from-[#1B4D3E] to-stone-700',
+    accentTone: 'from-neutral-900 to-neutral-700',
     interviewNote: 'Aturan langsung R4 narasumber untuk wajah lonjong.',
   },
   {
@@ -227,7 +227,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     barberNote: 'Perhatikan ketebalan rambut: hindari memotong terlalu kaku bila rambut bulat sangat tebal mengembang.',
     avoidIf: 'Pada wajah bulat rambut sangat tebal dan kaku, jaga agar bagian atas dikurangi volumenya.',
     imageUrl: '/src/assets/images/real_undercut.jpg',
-    accentTone: 'from-stone-900 to-stone-700',
+    accentTone: 'from-neutral-950 to-neutral-800',
     interviewNote: 'Dijelaskan narasumber: tanpa gradasi, atas dibiarkan panjang.',
   },
   {
@@ -247,7 +247,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     stylingTip: 'Gunakan pomade water-based atau wax dan sisir ke belakang setelah rambut di-blow searah.',
     barberNote: 'Panjang atas minimal 10–13 cm dan periksa arah tumbuh alami agar rambut mau jatuh ke belakang.',
     imageUrl: '/src/assets/images/real_slick_back.jpg',
-    accentTone: 'from-stone-900 to-stone-600',
+    accentTone: 'from-neutral-950 to-neutral-700',
     interviewNote: 'Narasumber menegaskan model ini lebih mudah jika rambut panjang & arah tumbuh mendukung.',
   },
   {
@@ -267,7 +267,7 @@ export const HAIRSTYLES: HairstyleItem[] = [
     stylingTip: 'Gunakan matte clay atau powder secukupnya agar rambut tebal tetap ringan dan rapi.',
     barberNote: 'Lakukan teknik pengurangan massa di atas dan samping; jaga bagian belakang tetap rapi dan menyatu.',
     imageUrl: '/src/assets/images/real_layered_top.jpg',
-    accentTone: 'from-[#163D31] to-stone-700',
+    accentTone: 'from-neutral-900 to-neutral-800',
     interviewNote: 'Menjawab langsung aturan R2 narasumber untuk rambut sangat tebal.',
   },
 ];
