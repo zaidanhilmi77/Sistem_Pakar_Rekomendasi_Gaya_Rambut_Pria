@@ -210,7 +210,7 @@ export function HomeSection({
       </section>
 
       {/* 3. Centered 3-Column Feature Row with Monochrome Engraving Illustrations */}
-      <section className="py-20 lg:py-24 bg-white/88 dark:bg-[#0D0D0D]/88 backdrop-blur-[2px]">
+      <section className="py-20 lg:py-24 bg-transparent">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="text-center space-y-2.5 max-w-xl mx-auto">
             <p className="text-xs font-semibold tracking-[0.1em] uppercase text-neutral-500 dark:text-neutral-400">
@@ -295,7 +295,7 @@ export function HomeSection({
       </section>
 
       {/* 4. Alternating Light Gray Story Split (Barber Pole + Crossed Tools & Stats) */}
-      <section className="py-20 lg:py-24 bg-[#F4F4F4]/92 dark:bg-[#141414]/92 border-y border-neutral-200 dark:border-neutral-800 backdrop-blur-[2px]">
+      <section className="py-20 lg:py-24 bg-[#F4F4F4] dark:bg-[#141414] border-y border-neutral-200 dark:border-neutral-800">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
             <BarberPoleComposition />
@@ -350,7 +350,7 @@ export function HomeSection({
       </section>
 
       {/* 5. Sharp Monochrome Lookbook Gallery (Real Human Photographs) */}
-      <section className="py-20 lg:py-24 bg-white/88 dark:bg-[#0D0D0D]/88 backdrop-blur-[2px]">
+      <section className="py-20 lg:py-24 bg-transparent">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-5">
             <div>
