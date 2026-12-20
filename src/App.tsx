@@ -159,9 +159,9 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigateTo('beranda')}
-            className="font-display text-lg font-extrabold tracking-[0.06em] uppercase text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="font-display text-sm sm:text-lg font-extrabold tracking-[0.06em] uppercase text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            RambutPakar
+            Pakar Gaya Rambut
           </button>
 
           {/* Zone 2: 5 clean single-line text nav links */}
@@ -308,7 +308,7 @@ export default function App() {
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div>
             <span className="font-display font-bold tracking-[0.06em] uppercase text-white mr-2">
-              RambutPakar
+              Pakar Gaya Rambut
             </span>
             <span>Sistem Pakar Gaya Rambut Pria · Foto referensi asli dari Pexels</span>
           </div>

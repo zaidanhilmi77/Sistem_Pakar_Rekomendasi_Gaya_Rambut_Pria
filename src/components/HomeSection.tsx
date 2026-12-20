@@ -214,7 +214,7 @@ export function HomeSection({
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="text-center space-y-2.5 max-w-xl mx-auto">
             <p className="text-xs font-semibold tracking-[0.1em] uppercase text-neutral-500 dark:text-neutral-400">
-              Mengapa RambutPakar
+              Mengapa Pakar Gaya Rambut
             </p>
             <h2
               className="font-display text-3xl sm:text-4xl font-extrabold text-[#0A0A0A] dark:text-white tracking-tight leading-tight"
@@ -374,20 +374,20 @@ export function HomeSection({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-6 sm:-mx-3.5">
             {featuredStyles.map((style) => (
               <button
                 key={style.id}
                 type="button"
                 onClick={() => onTestStyle(style.id)}
-                className="group text-left flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] dark:focus-visible:outline-white"
+                className="group text-left flex flex-col p-3.5 rounded-none border border-transparent bg-transparent hover:bg-white hover:border-neutral-300 hover:shadow-[0_10px_28px_rgba(0,0,0,0.08)] dark:hover:bg-[#1F1F1F] dark:hover:border-neutral-600 focus-visible:bg-white focus-visible:border-neutral-300 focus-visible:shadow-[0_10px_28px_rgba(0,0,0,0.08)] dark:focus-visible:bg-[#1F1F1F] dark:focus-visible:border-neutral-600 transition-[background-color,border-color,box-shadow] duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] dark:focus-visible:outline-white"
               >
-                <div className="overflow-hidden bg-neutral-200 dark:bg-neutral-800 w-full border border-neutral-200 dark:border-neutral-800">
+                <div className="overflow-hidden bg-neutral-200 dark:bg-neutral-800 w-full border border-neutral-200 dark:border-neutral-800 group-hover:border-neutral-300 dark:group-hover:border-neutral-600 transition-colors">
                   <StyleCardVisual style={style} aspectClass="aspect-[4/3]" />
                 </div>
 
-                <div className="pt-4 space-y-1.5 w-full">
-                  <div className="flex items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                <div className="pt-4 pb-1 space-y-1.5 w-full">
+                  <div className="flex items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">
                     <span>
                       <span className="capitalize">{style.length}</span>
                       <span className="mx-1.5" aria-hidden="true">·</span>
@@ -408,7 +408,7 @@ export function HomeSection({
                     />
                   </div>
 
-                  <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-2">
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400 group-hover:text-neutral-800 dark:group-hover:text-neutral-200 leading-relaxed line-clamp-2 transition-colors">
                     {style.summary}
                   </p>
                 </div>
