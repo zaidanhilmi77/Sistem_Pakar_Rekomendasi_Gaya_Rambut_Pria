@@ -14,21 +14,23 @@ import { ConsultationSection } from './components/ConsultationSection';
 import { BackwardSection } from './components/BackwardSection';
 import { KnowledgeBaseSection } from './components/KnowledgeBaseSection';
 import { HistorySection } from './components/HistorySection';
+import { StreamlitCodeSection } from './components/StreamlitCodeSection';
 import { ParallaxBackdrop } from './components/ParallaxBackdrop';
 
-type PageView = 'beranda' | 'forward' | 'backward' | 'aturan' | 'riwayat';
+type PageView = 'beranda' | 'forward' | 'backward' | 'aturan' | 'riwayat' | 'streamlit';
 type ThemeMode = 'light' | 'dark';
 
 const HISTORY_STORAGE_KEY = 'rambutpakar_history_v1';
 const THEME_STORAGE_KEY = 'rambutpakar_theme_v1';
 
-// Top Bar Contract: tepat 5 tautan navigasi satu baris
+// Top Bar Contract: tautan navigasi satu baris
 const NAV_ITEMS: Array<{ id: PageView; label: string }> = [
   { id: 'beranda', label: 'Beranda' },
   { id: 'forward', label: 'Forward' },
   { id: 'backward', label: 'Backward' },
   { id: 'aturan', label: 'Basis Aturan' },
   { id: 'riwayat', label: 'Riwayat' },
+  { id: 'streamlit', label: 'Streamlit' },
 ];
 
 function loadInitialHistory(): ConsultationRecord[] {
@@ -294,6 +296,8 @@ export default function App() {
             onStartConsultation={() => navigateTo('forward')}
           />
         )}
+
+        {view === 'streamlit' && <StreamlitCodeSection />}
       </main>
 
       {/* Quiet Editorial Footer */}
@@ -330,6 +334,13 @@ export default function App() {
               className="hover:text-stone-950 dark:hover:text-[#F5F1E8] transition-colors cursor-pointer tabular-nums"
             >
               Riwayat ({history.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo('streamlit')}
+              className="hover:text-stone-950 dark:hover:text-[#F5F1E8] transition-colors cursor-pointer"
+            >
+              Kode Streamlit
             </button>
           </div>
         </div>
