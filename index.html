@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RambutPakar — Sistem Pakar Rekomendasi Gaya Rambut Pria Berbasis Fuzzy</title>
+    <meta
+      name="description"
+      content="Sistem pakar rekomendasi gaya rambut pria (pangkas rambut) berdasarkan bentuk wajah, jenis rambut, dan preferensi pengguna menggunakan metode Fuzzy Inference System Mamdani."
+    />
+    <meta property="og:title" content="RambutPakar — Sistem Pakar Rekomendasi Gaya Rambut Pria Berbasis Fuzzy" />
+    <meta
+      property="og:description"
+      content="Sistem pakar rekomendasi gaya rambut pria (pangkas rambut) berdasarkan bentuk wajah, jenis rambut, dan preferensi pengguna menggunakan metode Fuzzy Inference System Mamdani."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rambutpakar_theme_v1');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F5F2EB] dark:bg-[#11110F] text-stone-900 dark:text-[#F3EFE6] antialiased transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

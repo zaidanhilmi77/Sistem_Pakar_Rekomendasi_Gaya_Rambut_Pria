@@ -1,0 +1,6 @@
+{
+  "name": "RambutPakar",
+  "description": "Sistem pakar rekomendasi gaya rambut pria (pangkas rambut) berdasarkan bentuk wajah, jenis rambut, dan preferensi pengguna menggunakan metode Fuzzy Inference System Mamdani.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
