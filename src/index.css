@@ -5,6 +5,12 @@
   --font-display: "Archivo", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-volcanic-orange: #fb5607;
+  --color-volcanic-violet: #8338ec;
+  --color-volcanic-charcoal: #212529;
+  --color-volcanic-ash: #e9ecef;
+  --color-burnt-orange: #ff7100;
+  --color-midnight-ink: #04061b;
 }
 
 @layer base {
@@ -12,12 +18,12 @@
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     background-color: #ffffff;
-    color: #0a0a0a;
+    color: #04061b;
   }
 
   html.dark {
-    background-color: #0d0d0d;
-    color: #f5f5f5;
+    background-color: #04061b;
+    color: #e9ecef;
     color-scheme: dark;
   }
 
@@ -60,20 +66,20 @@
   }
 }
 
-/* Custom fuzzy sliders — sharp monochrome barbershop dual-theme */
+/* Custom fuzzy sliders — Volcanic Ash palette dual-theme */
 input[type="range"].fuzzy-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 3px;
   border-radius: 0;
-  background: #d4d4d4;
+  background: #dee2e6;
   outline: none;
   cursor: pointer;
 }
 
 .dark input[type="range"].fuzzy-slider {
-  background: #333333;
+  background: #343a40;
 }
 
 input[type="range"].fuzzy-slider::-webkit-slider-thumb {
@@ -82,48 +88,53 @@ input[type="range"].fuzzy-slider::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   border-radius: 0;
-  background: #0a0a0a;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  background: #ff7100;
+  border: 2px solid #04061b;
+  box-shadow: 0 1px 4px rgba(4, 6, 27, 0.35);
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
 }
 
 .dark input[type="range"].fuzzy-slider::-webkit-slider-thumb {
-  background: #ffffff;
-  border-color: #0d0d0d;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  background: #ff7100;
+  border-color: #04061b;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
 }
 
 input[type="range"].fuzzy-slider::-webkit-slider-thumb:hover {
   transform: scale(1.14);
-  background: #c81e1e;
+  background: #8338ec;
 }
 
 .dark input[type="range"].fuzzy-slider::-webkit-slider-thumb:hover {
-  background: #e5e5e5;
+  background: #8338ec;
 }
 
 input[type="range"].fuzzy-slider:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid #0a0a0a;
+  outline: 2px solid #8338ec;
   outline-offset: 2px;
 }
 
 .dark input[type="range"].fuzzy-slider:focus-visible::-webkit-slider-thumb {
-  outline-color: #ffffff;
+  outline-color: #ff7100;
 }
 
 input[type="range"].fuzzy-slider::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 0;
-  background: #0a0a0a;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  background: #ff7100;
+  border: 2px solid #04061b;
+  box-shadow: 0 1px 4px rgba(4, 6, 27, 0.35);
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
 }
 
 .dark input[type="range"].fuzzy-slider::-moz-range-thumb {
-  background: #ffffff;
-  border-color: #0d0d0d;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  background: #ff7100;
+  border-color: #04061b;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+
+input[type="range"].fuzzy-slider::-moz-range-thumb:hover {
+  transform: scale(1.14);
+  background: #8338ec;
 }

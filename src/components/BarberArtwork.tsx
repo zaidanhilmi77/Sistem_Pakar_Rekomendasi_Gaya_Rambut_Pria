@@ -7,60 +7,60 @@ export function HeroBarbershopCrest() {
   return (
     <svg
       viewBox="0 0 180 120"
-      className="w-28 sm:w-36 lg:w-40 h-auto mx-auto text-white"
+      className="w-28 sm:w-36 lg:w-40 h-auto mx-auto text-[#E9ECEF]"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
       {/* Crossed vintage straight razors */}
       <g stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 98 L82 54 L90 61 L30 105 Z" fill="#080808" />
-        <path d="M90 54 L148 16 L156 26 L98 63 Z" fill="currentColor" opacity="0.14" />
+        <path d="M22 98 L82 54 L90 61 L30 105 Z" fill="#04061B" />
+        <path d="M90 54 L148 16 L156 26 L98 63 Z" fill="#8338EC" opacity="0.25" />
         <path d="M90 54 L148 16 L156 26 L98 63 Z" />
 
-        <path d="M158 98 L98 54 L90 61 L150 105 Z" fill="#080808" />
-        <path d="M90 54 L32 16 L24 26 L82 63 Z" fill="currentColor" opacity="0.14" />
+        <path d="M158 98 L98 54 L90 61 L150 105 Z" fill="#04061B" />
+        <path d="M90 54 L32 16 L24 26 L82 63 Z" fill="#8338EC" opacity="0.25" />
         <path d="M90 54 L32 16 L24 26 L82 63 Z" />
       </g>
 
       {/* Center barber shield emblem */}
       <path
         d="M90 14 L118 26 V58 C118 76 105 90 90 98 C75 90 62 76 62 58 V26 Z"
-        fill="#080808"
+        fill="#04061B"
         stroke="currentColor"
         strokeWidth="2.6"
       />
       <path
         d="M90 21 L111 30 V57 C111 71 101 82 90 89 C79 82 69 71 69 57 V30 Z"
-        stroke="currentColor"
-        strokeWidth="1.2"
+        stroke="#8338EC"
+        strokeWidth="1.3"
         strokeDasharray="2.5 2.5"
-        opacity="0.7"
+        opacity="0.95"
       />
 
       {/* Minimalist scissors inside shield */}
       <g stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <line x1="79" y1="68" x2="100" y2="34" />
         <line x1="101" y1="68" x2="80" y2="34" />
-        <circle cx="77" cy="72" r="5.5" fill="#080808" />
-        <circle cx="103" cy="72" r="5.5" fill="#080808" />
-        <circle cx="90" cy="51" r="2" fill="currentColor" />
+        <circle cx="77" cy="72" r="5.5" fill="#04061B" />
+        <circle cx="103" cy="72" r="5.5" fill="#04061B" />
+        <circle cx="90" cy="51" r="2.3" fill="#FF7100" stroke="#FF7100" />
       </g>
 
-      {/* Subtle barber accent rule */}
-      <path d="M78 8 H102" stroke="#C81E1E" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="90" cy="109" r="2.6" fill="currentColor" />
-      <path d="M68 109 H82 M98 109 H112" stroke="currentColor" strokeWidth="1.2" opacity="0.55" />
+      {/* Burnt Orange accent rule */}
+      <path d="M78 8 H102" stroke="#FF7100" strokeWidth="2.8" strokeLinecap="round" />
+      <circle cx="90" cy="109" r="2.9" fill="#FF7100" />
+      <path d="M68 109 H82 M98 109 H112" stroke="#8338EC" strokeWidth="1.4" opacity="0.9" />
     </svg>
   );
 }
 
 export function FeatureBarberShearsIcon() {
   return (
-    <div className="w-24 h-24 rounded-full bg-neutral-100 dark:bg-neutral-800/90 border border-neutral-200 dark:border-neutral-700 mx-auto flex items-center justify-center transition-colors">
+    <div className="w-24 h-24 rounded-full bg-[#E9ECEF] dark:bg-[#0D1230] border border-[#DEE2E6] dark:border-[#8338EC]/45 group-hover:border-[#FF7100] mx-auto flex items-center justify-center transition-colors">
       <svg
         viewBox="0 0 120 120"
-        className="w-14 h-14 text-[#0A0A0A] dark:text-[#F5F5F5]"
+        className="w-14 h-14 text-[#04061B] dark:text-[#E9ECEF] group-hover:text-[#FF7100] transition-colors"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
@@ -86,11 +86,11 @@ export function FeatureBarberShearsIcon() {
         <g transform="rotate(30 60 60)" stroke="currentColor" strokeWidth="2.9" strokeLinecap="round" strokeLinejoin="round">
           <path d="M56 20 L62 66 L54 78" fill="currentColor" fillOpacity="0.08" />
           <path d="M64 20 L58 66 L66 78" fill="currentColor" fillOpacity="0.08" />
-          <circle cx="49" cy="86" r="9.5" className="fill-neutral-100 dark:fill-neutral-800" />
+          <circle cx="49" cy="86" r="9.5" className="fill-[#E9ECEF] dark:fill-[#0D1230]" />
           <circle cx="49" cy="86" r="5" strokeWidth="1.8" />
-          <circle cx="71" cy="86" r="9.5" className="fill-neutral-100 dark:fill-neutral-800" />
+          <circle cx="71" cy="86" r="9.5" className="fill-[#E9ECEF] dark:fill-[#0D1230]" />
           <circle cx="71" cy="86" r="5" strokeWidth="1.8" />
-          <circle cx="60" cy="54" r="3" fill="currentColor" />
+          <circle cx="60" cy="54" r="3" fill="#FF7100" stroke="#FF7100" />
         </g>
       </svg>
     </div>
@@ -99,10 +99,10 @@ export function FeatureBarberShearsIcon() {
 
 export function FeatureBarberChairIcon() {
   return (
-    <div className="w-24 h-24 rounded-full bg-neutral-100 dark:bg-neutral-800/90 border border-neutral-200 dark:border-neutral-700 mx-auto flex items-center justify-center transition-colors">
+    <div className="w-24 h-24 rounded-full bg-[#E9ECEF] dark:bg-[#0D1230] border border-[#DEE2E6] dark:border-[#8338EC]/45 group-hover:border-[#8338EC] mx-auto flex items-center justify-center transition-colors">
       <svg
         viewBox="0 0 120 120"
-        className="w-14 h-14 text-[#0A0A0A] dark:text-[#F5F5F5]"
+        className="w-14 h-14 text-[#04061B] dark:text-[#E9ECEF] group-hover:text-[#8338EC] dark:group-hover:text-[#B589FF] transition-colors"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
@@ -136,10 +136,10 @@ export function FeatureBarberChairIcon() {
 
 export function FeatureStraightRazorIcon() {
   return (
-    <div className="w-24 h-24 rounded-full bg-neutral-100 dark:bg-neutral-800/90 border border-neutral-200 dark:border-neutral-700 mx-auto flex items-center justify-center transition-colors">
+    <div className="w-24 h-24 rounded-full bg-[#E9ECEF] dark:bg-[#0D1230] border border-[#DEE2E6] dark:border-[#8338EC]/45 group-hover:border-[#FF7100] mx-auto flex items-center justify-center transition-colors">
       <svg
         viewBox="0 0 120 120"
-        className="w-14 h-14 text-[#0A0A0A] dark:text-[#F5F5F5]"
+        className="w-14 h-14 text-[#04061B] dark:text-[#E9ECEF] group-hover:text-[#FF7100] transition-colors"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
@@ -152,15 +152,15 @@ export function FeatureStraightRazorIcon() {
           />
           <line x1="33" y1="31" x2="74" y2="65" strokeWidth="1.5" opacity="0.65" />
 
-          <path d="M75 67 C82 61 90 60 95 65 C98 69 97 75 91 77 L81 75 Z" className="fill-neutral-100 dark:fill-neutral-800" />
+          <path d="M75 67 C82 61 90 60 95 65 C98 69 97 75 91 77 L81 75 Z" className="fill-[#E9ECEF] dark:fill-[#0D1230]" />
 
           <path
             d="M79 71 L26 96 C21 98 18 93 22 88 L70 65 Z"
-            className="fill-neutral-100 dark:fill-neutral-800"
+            className="fill-[#E9ECEF] dark:fill-[#0D1230]"
           />
           <path d="M34 88 L66 72 M40 90 L63 78" strokeWidth="1.4" opacity="0.55" />
 
-          <circle cx="78" cy="69" r="3.4" fill="currentColor" />
+          <circle cx="78" cy="69" r="3.4" fill="#FF7100" stroke="#FF7100" />
         </g>
       </svg>
     </div>

@@ -149,17 +149,17 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col overflow-x-clip bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F5F5F5] transition-colors duration-200">
+    <div className="relative min-h-screen flex flex-col overflow-x-clip bg-white dark:bg-[#04061B] text-[#04061B] dark:text-[#E9ECEF] transition-colors duration-200">
       <ParallaxBackdrop />
 
-      {/* Stark Jet-Black 3-Zone Top Navigation Bar */}
-      <header className="sticky top-0 z-30 bg-[#080808]/95 backdrop-blur-md border-b border-white/10 text-white">
+      {/* Midnight Ink + Volcanic Ash 3-Zone Top Navigation Bar */}
+      <header className="sticky top-0 z-30 bg-[#04061B]/95 backdrop-blur-md border-b border-[#FF7100]/30 text-[#E9ECEF]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 lg:gap-8">
           {/* Zone 1: Single text element wordmark */}
           <button
             type="button"
             onClick={() => navigateTo('beranda')}
-            className="font-display text-sm sm:text-lg font-extrabold tracking-[0.06em] uppercase text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="font-display text-sm sm:text-lg font-extrabold tracking-[0.06em] uppercase text-[#E9ECEF] hover:text-[#FF7100] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7100]"
           >
             Pakar Gaya Rambut
           </button>
@@ -167,7 +167,7 @@ export default function App() {
           {/* Zone 2: 5 clean single-line text nav links (shown on lg+ so tablets never overflow) */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden lg:flex items-center gap-6 xl:gap-7 text-xs font-semibold tracking-[0.08em] uppercase text-neutral-400"
+            className="hidden lg:flex items-center gap-6 xl:gap-7 text-xs font-semibold tracking-[0.08em] uppercase text-[#E9ECEF]/75"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = view === item.id;
@@ -178,8 +178,8 @@ export default function App() {
                   onClick={() => navigateTo(item.id)}
                   className={`py-2 px-2.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-white/10 text-white'
-                      : 'hover:text-white'
+                      ? 'bg-[#8338EC]/25 text-[#E9ECEF] border-b-2 border-[#FF7100]'
+                      : 'hover:text-[#FF7100] hover:bg-white/5'
                   }`}
                 >
                   {item.label}
@@ -195,7 +195,7 @@ export default function App() {
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
               title={theme === 'dark' ? 'Mode terang' : 'Mode gelap'}
-              className="p-2 text-neutral-300 hover:text-white hover:bg-white/10 border border-white/20 transition-colors cursor-pointer shrink-0"
+              className="p-2 text-[#E9ECEF] hover:text-[#FF7100] hover:bg-white/10 border border-[#E9ECEF]/25 transition-colors cursor-pointer shrink-0"
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4" aria-hidden="true" />
@@ -206,14 +206,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo('forward')}
-              className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#080808] bg-white hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-extrabold tracking-[0.04em] text-[#04061B] bg-[#FF7100] hover:bg-[#FB5607] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9ECEF]"
             >
               Mulai Forward
             </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden p-2 text-neutral-200 hover:text-white hover:bg-white/10 border border-white/20 transition-colors cursor-pointer"
+              className="lg:hidden p-2 text-[#E9ECEF] hover:text-[#FF7100] hover:bg-white/10 border border-[#E9ECEF]/25 transition-colors cursor-pointer"
               aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
               aria-expanded={mobileMenuOpen}
             >
@@ -230,17 +230,17 @@ export default function App() {
         {mobileMenuOpen && (
           <nav
             aria-label="Navigasi seluler"
-            className="lg:hidden border-t border-white/10 bg-[#0D0D0D] px-4 py-3 space-y-1"
+            className="lg:hidden border-t border-[#8338EC]/35 bg-[#090D29] px-4 py-3 space-y-1"
           >
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => navigateTo(item.id)}
-                className={`block w-full text-left px-3 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase transition-colors cursor-pointer ${
+                className={`block w-full text-left px-3 py-2.5 text-xs font-bold tracking-[0.06em] uppercase transition-colors cursor-pointer ${
                   view === item.id
-                    ? 'bg-white text-[#080808]'
-                    : 'text-neutral-300 hover:bg-white/10 hover:text-white'
+                    ? 'bg-[#FF7100] text-[#04061B]'
+                    : 'text-[#E9ECEF]/85 hover:bg-[#8338EC]/25 hover:text-[#E9ECEF]'
                 }`}
               >
                 {item.label}
@@ -303,11 +303,11 @@ export default function App() {
         )}
       </main>
 
-      {/* Stark Monochrome Footer */}
-      <footer className="relative z-10 bg-[#080808] text-neutral-400 border-t border-white/10">
+      {/* Midnight Ink Footer */}
+      <footer className="relative z-10 bg-[#04061B] text-[#E9ECEF]/75 border-t border-[#FF7100]/30">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div>
-            <span className="font-display font-bold tracking-[0.06em] uppercase text-white mr-2">
+            <span className="font-display font-bold tracking-[0.06em] uppercase text-[#FF7100] mr-2">
               Pakar Gaya Rambut
             </span>
             <span>Sistem Pakar Gaya Rambut Pria · Foto referensi asli dari Pexels</span>
@@ -316,28 +316,28 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo('forward')}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#FF7100] transition-colors cursor-pointer"
             >
               Forward
             </button>
             <button
               type="button"
               onClick={() => navigateTo('backward')}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#FF7100] transition-colors cursor-pointer"
             >
               Backward
             </button>
             <button
               type="button"
               onClick={() => navigateTo('aturan')}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#FF7100] transition-colors cursor-pointer"
             >
               Basis Aturan
             </button>
             <button
               type="button"
               onClick={() => navigateTo('riwayat')}
-              className="hover:text-white transition-colors cursor-pointer tabular-nums"
+              className="hover:text-[#FF7100] transition-colors cursor-pointer tabular-nums"
             >
               Riwayat ({history.length})
             </button>

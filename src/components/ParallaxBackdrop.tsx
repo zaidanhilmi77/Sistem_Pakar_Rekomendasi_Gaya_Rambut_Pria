@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Latar belakang berpola geometris simpel dengan efek paralaks ringan:
- * - Mode terang (latar putih): warna coklat hangat (#8B5E3C / #A0714F)
- * - Mode gelap (latar obsidian): warna abu-abu halus (#9CA3AF / #737373)
+ * Latar belakang berpola geometris simpel dengan efek paralaks ringan
+ * memadukan palet Volcanic Ash + Burnt Orange (#FF7100) & Midnight Ink (#04061B).
  */
 export function ParallaxBackdrop() {
   const layerPatternRef = useRef<HTMLDivElement>(null);
@@ -56,25 +55,25 @@ export function ParallaxBackdrop() {
               height="56"
               patternUnits="userSpaceOnUse"
             >
-              {/* Clean simple diamond lattice: warm brown in light mode, subtle gray in dark mode */}
+              {/* Clean simple diamond lattice blending Violet + Burnt Orange + Midnight Ink */}
               <path
                 d="M28 0 L56 28 L28 56 L0 28 Z"
                 fill="none"
-                className="stroke-[#8B5E3C]/[0.16] dark:stroke-neutral-400/[0.14]"
+                className="stroke-[#8338EC]/[0.14] dark:stroke-[#8338EC]/[0.24]"
                 strokeWidth="0.9"
               />
-              {/* Tiny centered dot */}
+              {/* Tiny centered Burnt Orange dot */}
               <circle
                 cx="28"
                 cy="28"
-                r="1.4"
-                className="fill-[#8B5E3C]/[0.24] dark:fill-neutral-400/[0.22]"
+                r="1.45"
+                className="fill-[#FF7100]/[0.30] dark:fill-[#FF7100]/[0.34]"
               />
-              {/* Subtle corner cross tick */}
+              {/* Subtle Midnight Ink / Ash corner cross tick */}
               <path
                 d="M0 0 L4 4 M56 0 L52 4 M0 56 L4 52 M56 56 L52 52"
                 fill="none"
-                className="stroke-[#A0714F]/[0.18] dark:stroke-neutral-500/[0.18]"
+                className="stroke-[#04061B]/[0.14] dark:stroke-[#E9ECEF]/[0.13]"
                 strokeWidth="0.85"
               />
             </pattern>

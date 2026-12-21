@@ -17,7 +17,7 @@ export function StyleCardVisual({
 
   if (style.imageUrl && !imgFailed) {
     return (
-      <div className={`relative w-full ${aspectClass} overflow-hidden bg-neutral-200 dark:bg-neutral-800`}>
+      <div className={`relative w-full ${aspectClass} overflow-hidden bg-[#E9ECEF] dark:bg-[#13172B]`}>
         <img
           src={style.imageUrl}
           alt={`Foto asli referensi potongan rambut pria ${style.name}`}
