@@ -303,7 +303,7 @@ export function KnowledgeBaseSection() {
                       <div className="text-[#0A0A0A] dark:text-white">{style.interviewNote}</div>
                     )}
                     <div className="font-mono tabular-nums">
-                      Indeks {style.targetStyleIndex} · Perawatan {style.targetMaintenance}/10
+                      Perawatan {style.targetMaintenance}/10
                     </div>
                   </div>
                 </div>

@@ -36,7 +36,7 @@ export function StyleCardVisual({
     >
       <div className="flex items-center justify-between text-xs text-white/75">
         <span className="capitalize">{style.length}</span>
-        <span className="font-mono tabular-nums">z {style.targetStyleIndex}</span>
+        <span>{style.fadeType}</span>
       </div>
 
       <div className="flex items-end justify-between gap-3">

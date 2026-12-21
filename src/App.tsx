@@ -149,12 +149,12 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F5F5F5] transition-colors duration-200">
+    <div className="relative min-h-screen flex flex-col overflow-x-clip bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F5F5F5] transition-colors duration-200">
       <ParallaxBackdrop />
 
-      {/* Stark Jet-Black 3-Zone Top Navigation Bar (matching Pinterest reference) */}
+      {/* Stark Jet-Black 3-Zone Top Navigation Bar */}
       <header className="sticky top-0 z-30 bg-[#080808]/95 backdrop-blur-md border-b border-white/10 text-white">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 lg:gap-8">
           {/* Zone 1: Single text element wordmark */}
           <button
             type="button"
@@ -164,10 +164,10 @@ export default function App() {
             Pakar Gaya Rambut
           </button>
 
-          {/* Zone 2: 5 clean single-line text nav links */}
+          {/* Zone 2: 5 clean single-line text nav links (shown on lg+ so tablets never overflow) */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-7 text-xs font-semibold tracking-[0.08em] uppercase text-neutral-400"
+            className="hidden lg:flex items-center gap-6 xl:gap-7 text-xs font-semibold tracking-[0.08em] uppercase text-neutral-400"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = view === item.id;
@@ -213,7 +213,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden p-2 text-neutral-200 hover:text-white hover:bg-white/10 border border-white/20 transition-colors cursor-pointer"
+              className="lg:hidden p-2 text-neutral-200 hover:text-white hover:bg-white/10 border border-white/20 transition-colors cursor-pointer"
               aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
               aria-expanded={mobileMenuOpen}
             >
@@ -226,11 +226,11 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile Menu Drawer */}
+        {/* Mobile & Tablet Menu Drawer */}
         {mobileMenuOpen && (
           <nav
             aria-label="Navigasi seluler"
-            className="md:hidden border-t border-white/10 bg-[#0D0D0D] px-4 py-3 space-y-1"
+            className="lg:hidden border-t border-white/10 bg-[#0D0D0D] px-4 py-3 space-y-1"
           >
             {NAV_ITEMS.map((item) => (
               <button

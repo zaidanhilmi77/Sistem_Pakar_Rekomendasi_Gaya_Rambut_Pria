@@ -33,6 +33,39 @@ interface ConsultationSectionProps {
 
 type ResultTab = 'rekomendasi' | 'forward' | 'fuzzifikasi' | 'defuzzifikasi';
 
+const RECOMMENDATION_CARD_THEMES = [
+  {
+    card: 'bg-[#ECF5F1] border-[#2C6E58]/45 dark:bg-[#101D18] dark:border-[#3FA382]/50',
+    accent: 'text-[#164E3D] dark:text-[#6EE7B7]',
+    divider: 'border-[#CEE2D9] dark:border-[#213B32]',
+  },
+  {
+    card: 'bg-[#EDF3F9] border-[#356394]/40 dark:bg-[#101822] dark:border-[#60A5FA]/40',
+    accent: 'text-[#1D4E89] dark:text-[#93C5FD]',
+    divider: 'border-[#CFE0F0] dark:border-[#213347]',
+  },
+  {
+    card: 'bg-[#FBF3E6] border-[#B2742C]/40 dark:bg-[#1E160D] dark:border-[#F59E0B]/40',
+    accent: 'text-[#8F4A0E] dark:text-[#FCD34D]',
+    divider: 'border-[#EAD8B9] dark:border-[#3C2C1B]',
+  },
+  {
+    card: 'bg-[#FBEEEE] border-[#B04343]/38 dark:bg-[#1F1112] dark:border-[#F87171]/40',
+    accent: 'text-[#991B1B] dark:text-[#FCA5A5]',
+    divider: 'border-[#ECD0D0] dark:border-[#3E2022]',
+  },
+  {
+    card: 'bg-[#F5EFE8] border-[#8B5E3C]/38 dark:bg-[#1A1511] dark:border-[#C79C79]/40',
+    accent: 'text-[#6B4226] dark:text-[#E5C4AA]',
+    divider: 'border-[#E2D4C5] dark:border-[#362B22]',
+  },
+  {
+    card: 'bg-[#F0F3F6] border-[#5D6E82]/38 dark:bg-[#14171B] dark:border-[#94A3B8]/38',
+    accent: 'text-[#334155] dark:text-[#CBD5E1]',
+    divider: 'border-[#D5DDE5] dark:border-[#2B333C]',
+  },
+] as const;
+
 export function ConsultationSection({
   inputs,
   result,
@@ -609,12 +642,12 @@ export function ConsultationSection({
           {/* TAB 1: Ranked Recommendations */}
           {activeTab === 'rekomendasi' && (
             <div className="space-y-4">
-              {result.recommendations.map((rec, idx) => (
+              {result.recommendations.map((rec, idx) => {
+                const theme = RECOMMENDATION_CARD_THEMES[idx % RECOMMENDATION_CARD_THEMES.length];
+                return (
                 <article
                   key={rec.style.id}
-                  className={`group bg-white dark:bg-[#121212] border rounded-none overflow-hidden grid grid-cols-1 md:grid-cols-12 ${
-                    idx === 0 ? 'border-[#0A0A0A] dark:border-white' : 'border-neutral-200 dark:border-neutral-800'
-                  }`}
+                  className={`group border rounded-none overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-colors ${theme.card}`}
                 >
                   <div className="md:col-span-4">
                     <StyleCardVisual style={rec.style} aspectClass="aspect-[4/3] md:aspect-auto md:h-full" />
@@ -623,34 +656,34 @@ export function ConsultationSection({
                     <div>
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <div className="text-xs text-neutral-500 dark:text-neutral-400">
-                            Peringkat {idx + 1}
+                          <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                            <span className={`font-semibold ${theme.accent}`}>Peringkat {idx + 1}</span>
                             <span className="mx-1.5" aria-hidden="true">·</span>
                             {rec.style.fadeType}
                             <span className="mx-1.5" aria-hidden="true">·</span>
                             <span className="capitalize">{rec.style.length}</span>
                           </div>
-                          <h3 className="text-lg font-semibold text-[#0A0A0A] dark:text-white mt-1">
+                          <h3 className="text-lg font-extrabold text-[#0A0A0A] dark:text-white mt-1">
                             {rec.style.name}
                           </h3>
                         </div>
                         <div className="text-right shrink-0">
-                          <div className="text-2xl font-semibold text-[#0A0A0A] dark:text-white font-mono tabular-nums">
+                          <div className={`text-2xl font-bold font-mono tabular-nums ${theme.accent}`}>
                             {rec.matchScore}%
                           </div>
-                          <div className="text-[11px] text-neutral-500 dark:text-neutral-400">kesesuaian</div>
+                          <div className="text-[11px] text-neutral-600 dark:text-neutral-400">kesesuaian</div>
                         </div>
                       </div>
 
-                      <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mt-2">
+                      <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mt-2">
                         {rec.style.summary}
                       </p>
 
                       {rec.reasons.length > 0 && (
-                        <div className="mt-3 text-xs text-neutral-700 dark:text-neutral-300 space-y-1">
+                        <div className="mt-3 text-xs text-neutral-800 dark:text-neutral-200 space-y-1">
                           {rec.reasons.map((reason) => (
                             <div key={reason} className="flex items-baseline gap-2">
-                              <span className="text-[#0A0A0A] dark:text-white font-mono" aria-hidden="true">-</span>
+                              <span className={`font-mono font-bold ${theme.accent}`} aria-hidden="true">-</span>
                               <span>{reason}</span>
                             </div>
                           ))}
@@ -658,19 +691,19 @@ export function ConsultationSection({
                       )}
                     </div>
 
-                    <div className="pt-3 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+                    <div className={`pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-neutral-700 dark:text-neutral-300 ${theme.divider}`}>
                       <div>
-                        <span className="font-semibold text-neutral-800 dark:text-neutral-200">Arahan potong: </span>
+                        <span className="font-semibold text-[#0A0A0A] dark:text-white">Arahan potong: </span>
                         {rec.style.barberNote}
                       </div>
                       <div>
-                        <span className="font-semibold text-neutral-800 dark:text-neutral-200">Tips penataan: </span>
+                        <span className="font-semibold text-[#0A0A0A] dark:text-white">Tips penataan: </span>
                         {rec.style.stylingTip}
                       </div>
                     </div>
 
                     {/* Alignment Breakdown */}
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-neutral-500 dark:text-neutral-400 tabular-nums">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-neutral-600 dark:text-neutral-400 tabular-nums">
                       <span>Centroid {rec.centroidAlignment}%</span>
                       <span aria-hidden="true">·</span>
                       <span>Wajah {rec.faceAlignment}%</span>
@@ -681,13 +714,14 @@ export function ConsultationSection({
                       {rec.relatedRuleCodes.length > 0 && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-[#0A0A0A] dark:text-white">Rule {rec.relatedRuleCodes.join(', ')}</span>
+                          <span className={`font-semibold ${theme.accent}`}>Rule {rec.relatedRuleCodes.join(', ')}</span>
                         </>
                       )}
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
 
